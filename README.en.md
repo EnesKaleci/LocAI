@@ -2,6 +2,12 @@
 
 **[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
+## [Download LocAI for Windows ↗](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.0/LocAI-Kur.exe)
+
+Open **LocAI-Kur.exe**, click **Kurulumu başlat** to install and **LocAI’ı aç** to launch. Use **LocAI** and **LocAI Kapat** on your desktop to start and stop the app. No Git or Python installation is needed.
+
+Designed for Windows x64 with a compatible NVIDIA GPU. Allow 55 GB free space. First setup downloads about 20.42 GB. Click **Tekrar dene** to resume after an interruption. Runs offline after installation. The Turkish installer is unsigned and has not been tested end to end.
+
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
 ## Clone and run

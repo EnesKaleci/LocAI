@@ -2,6 +2,12 @@
 
 **[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0) · [Sürüm notları](docs/M23.md)
 
+## [Windows için LocAI’ı indir ↗](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.0/LocAI-Kur.exe)
+
+**LocAI-Kur.exe** dosyasını aç, **Kurulumu başlat** düğmesine bas. Kurulum bitince **LocAI’ı aç** seçeneğini kullan. Sonraki açılışlarda masaüstündeki **LocAI** ve **LocAI Kapat** kısayollarını kullanabilirsin. Git veya Python kurman gerekmez.
+
+Windows x64 ve uyumlu NVIDIA ekran kartı için hazırlanmıştır. 55 GB boş alan ayır. İlk kurulum yaklaşık 20,42 GB indirir. Bağlantı kesilirse **Tekrar dene** düğmesini kullan. Kurulumdan sonra internet gerekmez. Kurulum dosyası imzasızdır ve uçtan uca denenmemiştir.
+
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
 [Katkı rehberi](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [MIT](LICENSE) · [Üçüncü taraflar](THIRD_PARTY.md)
