@@ -14,6 +14,7 @@ from backend.desktop import origin, prompt_lock
 
 router=APIRouter(prefix="/security")
 LABELS={
+    "research":"Belge araştırması ve raporlar",
     "agents":"Ajan otomasyonu",
     "computer":"Bilgisayar işlemleri",
     "files":"Çalışma klasörü",
@@ -47,6 +48,8 @@ def record(area,result):
 
 def module(path):
     path=path.rstrip("/")
+    if path.startswith("/research/"):
+        return "research"
     if path == "/agents/queue":
         return "agents"
     if path in ("/automation/cancel","/automation/power","/mobile/stop","/mobile/status"):

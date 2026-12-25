@@ -1,6 +1,6 @@
-# LocAI · v2.1.0
+# LocAI · v2.2.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.1.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.2.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,17 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Document research · M22
+
+In **Bilgi tabanı**, select one to six documents and click **Seçili belgeleri araştır**.
+
+- **Anlamsal ara** expands a query with related terms using local Qwen, then scores matching word prefixes with greater weight on the original terms. No separate embedding model is downloaded.
+- **Kaynaklı yanıt**, **Özetle**, **Karşılaştır** and **Rapor oluştur** produce answers, summaries, comparisons and reports from up to six excerpts. Select at least two documents for comparison. A focus topic is optional for summaries and reports. Inspect the numbered evidence before relying on conclusions. Citation numbers can be wrong and sampling can miss relevant passages.
+- **Bilgi grafiği** maps the selected documents using cosine similarity of TF-IDF vectors built from up to 180 frequent terms per document. Edges show shared vocabulary. Scores do not establish accuracy or causation.
+- **PDF indir** generates up to 12 image-based pages with Windows Arial. **Word indir** creates an editable DOCX. Graph relationships are exported as text. Downloaded files are unencrypted.
+
+Research excludes personal notes. Documents and inference stay on the computer. No additional installation is required. Released without functional testing.
 
 ## Personal assistant · M21
 

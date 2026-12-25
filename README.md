@@ -1,6 +1,6 @@
-# LocAI · v2.1.0
+# LocAI · v2.2.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.1.0) · [Sürüm notları](docs/M21.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.2.0) · [Sürüm notları](docs/M22.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,17 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Belge araştırması · M22
+
+**Bilgi tabanı** içinde bir ile altı belge seç ve **Seçili belgeleri araştır** düğmesine bas.
+
+- **Anlamsal ara** yerel Qwen modeliyle sorguya ilişkili terimler ekler. Seçili metinlerde terim başlangıçlarını eşleştirir ve özgün sorguya daha yüksek ağırlık verir. Ayrı bir vektör modeli indirmez.
+- **Kaynaklı yanıt**, **Özetle**, **Karşılaştır** ve **Rapor oluştur** en fazla altı metin kesitini kullanır. Karşılaştırma için en az iki belge gerekir. Konu girmeden özet veya rapor oluşturabilirsin. Numaralı kesitleri açarak iddiaları kontrol et. Model kaynak numaralarında yanılabilir ve seçilmeyen bölümlerdeki bilgileri kaçırabilir.
+- **Bilgi grafiği** seçili belgeleri düğüm olarak gösterir. Her belge için en sık geçen 180 terime kadar TF-IDF ağırlığı ve kosinüs benzerliği hesaplanır. Bağlantılar ortak kelimeleri gösterir. Yüzde, doğruluk veya nedensellik ölçüsü değildir.
+- **PDF indir** Windows Arial ile en fazla 12 görüntü tabanlı sayfa üretir. **Word indir** düzenlenebilir DOCX oluşturur. Grafikteki ilişkiler metin olarak aktarılır. İndirilen dosyalar şifrelenmez.
+
+Araştırma kişisel notları kullanmaz. Dosyalar ve model bilgisayarda kalır. Ek kurulum gerekmez. İşlev testi yapılmadan yayımlandı.
 
 ## Kişisel asistan · M21
 
