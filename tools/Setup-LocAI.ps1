@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param([string]$OfflineFolder)
 $ErrorActionPreference = 'Stop'
+function Install-LocAIBase {
 $root = Split-Path $PSScriptRoot
 $manifest = Get-Content -LiteralPath "$root\docs\bundle.json" -Raw | ConvertFrom-Json
 $base = 'https://github.com/EnesKaleci/LocAI/releases/download/v1.1.0'
@@ -79,3 +80,7 @@ try {
     }
     Write-Host 'LocAI ready / Kurulum tamamlandi.'
 } finally {$lock.Dispose()}
+
+}
+Install-LocAIBase
+& "$PSScriptRoot\Install-Vision.ps1" -OfflineFolder $OfflineFolder

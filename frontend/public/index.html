@@ -18,7 +18,7 @@
 </section><article></article></div>
 <div id="dock">
 <div id="powerAlert" hidden><span></span><button id="cancelPower" type="button">İptal et</button></div><div id="voiceStatus" role="status"></div><form><textarea rows="1" maxlength="12000" aria-label="Mesaj" placeholder="LocAI’a bir şey sor…"></textarea>
-<div class="tools"><button type="button" id="attach" title="Belge ekle" aria-label="Belge ekle"><i data-lucide="plus"></i></button><input id="file" type="file" accept=".pdf,.docx,.doc,.txt,.md,.csv" multiple hidden><button type="button" id="scope">Belgeler</button><span id="count"></span><button type="button" id="mic" aria-pressed="false"><i data-lucide="audio-lines"></i>Sesli sohbet</button><button id="send" aria-label="Gönder"><i data-lucide="arrow-up"></i></button></div></form>
+<div class="tools"><button type="button" id="attach" title="Belge ekle" aria-label="Belge ekle"><i data-lucide="plus"></i></button><button type="button" id="visionOpen" title="Görsel, kamera ve ekran" aria-label="Görsel analizi"><i data-lucide="scan-eye"></i><span>Görsel</span></button><input id="file" type="file" accept=".pdf,.docx,.doc,.txt,.md,.csv" multiple hidden><button type="button" id="scope">Belgeler</button><span id="count"></span><button type="button" id="mic" aria-pressed="false"><i data-lucide="audio-lines"></i>Sesli sohbet</button><button id="send" aria-label="Gönder"><i data-lucide="arrow-up"></i></button></div></form>
 <div id="ideas"></div>
 </div>
 <div id="note"><i data-lucide="lock-keyhole"></i> Sohbetler yalnızca bu cihazda saklanır.</div>
@@ -26,7 +26,7 @@
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.1.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.2.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -57,7 +57,29 @@
 <h4>GÜÇ</h4>
 <div class="actions"><button data-action="shutdown">Kapat</button><button data-action="restart">Yeniden başlat</button></div>
 <small>Onaydan sonra 30 saniye içinde iptal edebilirsin.</small></dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script></body></html>
+<dialog id="vision" aria-labelledby="visionHeading">
+<header><i data-lucide="scan-eye"></i><strong id="visionHeading">Görsel analizi</strong><button id="visionClose" aria-label="Görsel analizini kapat"><i data-lucide="x"></i></button></header>
+<p>Bir görüntü seç ve önizle. Görsel ve yanıt sohbet geçmişine kaydedilmez.</p>
+<div class="sources">
+<button id="pickImage"><i data-lucide="image"></i>Fotoğraf</button>
+<button id="useCamera"><i data-lucide="camera"></i>Kamera</button>
+<button id="useScreen"><i data-lucide="monitor"></i>Ekran</button>
+</div>
+<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<div class="preview" hidden>
+<video muted playsinline autoplay hidden></video>
+<canvas hidden aria-label="Analiz edilecek kare"></canvas>
+<button id="takeFrame" hidden>Kareyi al</button>
+<button id="discardFrame" aria-label="Görüntüyü kaldır"><i data-lucide="trash-2"></i></button>
+</div>
+<label>İşlem<select id="visionMode"><option value="photo">Görseli yorumla</option><option value="ocr">Metni oku (OCR)</option><option value="screen">Ekranı incele</option></select></label>
+<input id="visionQuestion" aria-label="Görsel hakkında soru" maxlength="800" placeholder="Bu görsel hakkında ne öğrenmek istiyorsun?">
+<button id="visionRun" disabled>Analiz et</button>
+<div role="status" id="visionState"></div>
+<div id="visionAnswer" hidden><pre></pre><button id="visionCopy">Kopyala</button></div>
+<small>Qwen3-VL 2B · Yerel işlem · Küçük yazıları ve sayıları doğrula.</small>
+</dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script></body></html>
 
 
 

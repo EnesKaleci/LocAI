@@ -5,11 +5,12 @@ from typing import Literal
 
 Choice = Literal["auto", "general", "code", "reason"]
 FILES = {
+    "vision":"Qwen3VL-2B-Instruct-Q8_0.gguf",
     "general":"Qwen3-8B-Q4_K_M.gguf",
     "code":"qwen2.5-coder-7b-instruct-q4_k_m.gguf",
     "reason":"DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
 }
-NAMES = {"general":"Qwen3 8B","code":"Qwen2.5 Coder 7B","reason":"DeepSeek R1 · Qwen 7B"}
+NAMES = {"vision":"Qwen3-VL 2B","general":"Qwen3 8B","code":"Qwen2.5 Coder 7B","reason":"DeepSeek R1 · Qwen 7B"}
 
 
 def normalize(text):

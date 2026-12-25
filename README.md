@@ -1,6 +1,6 @@
-# LocAI · v1.1.0
+# LocAI · v1.2.0
 
-**[English](README.en.md)** · [Tam Windows paketi](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) · [Sürüm notları](docs/1.1.0.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) · [Sürüm notları](docs/M12.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -16,21 +16,25 @@ cd LocAI
 .\LocAI.cmd
 ~~~
 
-İlk açılışta GitHub Releases üzerinden yaklaşık 16 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+İlk açılışta GitHub Releases üzerinden yaklaşık 18,26 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
 
-## Alternatif çevrimdışı kurulum
+## Görsel ve görev yönetimi
 
-1. **Releases → v1.1.0** altında tüm numaralı ZIP parçalarını, `LocAI-1.1.0.parts.json` ve `Join-LocAI.ps1` dosyalarını aynı boş klasöre indir. GitHub'ın otomatik kaynak kodu ZIP'i modelleri içermez.
-2. O klasörde PowerShell aç. Aşağıdaki komut her parçanın ve birleşik ZIP'in SHA-256 değerini denetler.
+**Görsel** düğmesinden fotoğraf seç, kameradan kare al veya bir ekran paylaş. Önizlemeyi kontrol ettikten sonra **Analiz et** düğmesine bas. OCR için **Metni oku** seçeneğini kullan. Görüntü ve sonuç geçmişe kaydedilmez. Ekrandan tek kare alınır. Kamera, kare alındığında veya en geç 60 saniyede kapanır. Küçük yazılar ve sayılar hatalı okunabilir.
 
-```powershell
-.\Join-LocAI.ps1
-```
+Otomatik modda “12 çarpı 8 hesapla, ardından Python kodunu yaz” gibi bir istek iki modele sırayla iletilebilir. Sıralama kurallara dayanır. POST /chat/plan ile modeli çalıştırmadan görevleri önizleyebilirsin. Bu özellik komut çalıştırmaz.
 
-3. Doğrulanan ZIP'i kısa bir yola çıkar. Başka bir kurulumun üzerine yazma. Parçalar, ZIP ve çıkarılan dosyalar için toplam yaklaşık 50 GB boş yer ayır.
-4. **LocAI.cmd** ile başlat. Tarayıcıda [yerel sohbeti](http://127.0.0.1:8000/) aç. **LocAI-Kapat.cmd** çekirdeği ve modeli kapatır. Sekmeyi kapatmak sunucuyu durdurmaz.
+## Güncelleme ve çevrimdışı kurulum
 
-Referans bilgisayar Windows 11 x64, Ryzen 5 3600, 16 GB RAM, RTX 3060 Ti 8 GB ve SSD kullanıyor. Paket NVIDIA CUDA 13.5 uyumlu sürücü bekler. Mikrofon için tarayıcı izni, yedek ses için Windows Türkçe sesi gerekir. Başka donanımlarda performans ölçülmedi.
+Git ile kurduysan LocAI'ı durdur, git pull --ff-only çalıştır ve LocAI.cmd dosyasını aç. Mevcut temel paket korunur. Yalnızca yeni görsel modelleri için yaklaşık 2,28 GB indirilir.
+
+Çevrimdışı kurulum için güncel kaynak kodu ve iki sürümün numaralı parçalarını taşı. [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) altındaki 40 ZIP parçasını ve [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) altındaki 13 görsel model parçasını aynı klasöre koy. Kaynak kodu klasöründe aşağıdaki komutu çalıştır. Ardından LocAI.cmd ile başlat ve LocAI-Kapat.cmd ile kapat.
+
+~~~powershell
+.\tools\Setup-LocAI.ps1 -OfflineFolder D:\LocAI-parts
+~~~
+
+Referans sistem Windows 11 x64, 16 GB RAM ve RTX 3060 Ti 8 GB. Paket CUDA 13.5 uyumlu NVIDIA sürücüsü gerektirir.
 
 ## Ne yapabilirsin?
 
@@ -61,4 +65,4 @@ M0–M3 donanım ölçümü, model kurulumu ve çevrimdışı denemeleri kapsad�
 
 Yerel API kimlik doğrulaması kullanmaz. 8000 ve 8080 portlarını ağ veya internete açma. Yeni kurulumun `memory/locai.sqlite3` dosyası şifresizdir. Yedek almadan önce uygulamayı durdur. Sohbet, belge metni, kişisel not, ekran görüntüsü, günlük ve eski yedekler dağıtıma dahil edilmez. Yanıtları ve kodu kullanmadan önce denetle.
 
-Mobil erişim, kamera, görsel anlama, otonom ajanlar ve veritabanı şifrelemesi gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).
+Mobil erişim, otonom ajanlar ve veritabanı şifrelemesi gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).

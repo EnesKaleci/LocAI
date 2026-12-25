@@ -34,7 +34,8 @@ async def wake(key='general'):
     if process and process.poll() is None and state == "ok" and current == key:
         return
     path = ROOT/"models"/FILES[key]
-    if not path.is_file():
+    projector = ROOT/"models/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf"
+    if not path.is_file() or (key == "vision" and not projector.is_file()):
         raise HTTPException(503, "Seçilen yerel model dosyası bulunamadı.")
     unload()
     state = "starting"
@@ -43,8 +44,9 @@ async def wake(key='general'):
             sock.bind(("127.0.0.1", 8080))
         process = subprocess.Popen([
             ROOT/"runtime/b13700/llama-server.exe", "-m", path,
+            *(["--mmproj",projector] if key=="vision" else []),
             "--alias","LocAI","--offline","--host","127.0.0.1","--port","8080",
-            "--cache-ram","256","-c","4096","-np","1","-ngl","99","-fa","on","-ctk","q8_0","-ctv","q8_0",
+            "--cache-ram","256","-c","8192" if key=="vision" else "4096","-np","1","-ngl","99","-fa","on","-ctk","q8_0","-ctv","q8_0",
             *(["--reasoning","on","--reasoning-format","deepseek","--reasoning-budget","768"]
               if key == "reason" else ["--reasoning","off"]),
             "--no-agent","--no-ui-mcp-proxy","--cors-origins",MODEL_URL

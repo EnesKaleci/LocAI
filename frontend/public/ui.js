@@ -156,9 +156,18 @@ $('form').onsubmit=async e=>{
    for(const line of lines){
     const data=JSON.parse(line)
     if(data.error)throw Error(data.error)
-    if(data.model_name){a.model=data.model_name;out.textContent=a.model+' · Yanıt hazırlanıyor…'}
+    if(data.model_name){
+     const label=data.task+' · '+data.model_name+(data.manual?' (elle)':'')
+     a.model=a.model?a.model+' → '+label:label
+     const info=out.parentNode.querySelector('.taskStatus')||add(out.parentNode,'small','')
+     info.className='taskStatus'
+     info.textContent=(data.total>1?data.index+'/'+data.total+' · ':'')+label+' · Hazırlanıyor…'
+     if(!a.text)out.textContent='Yanıt hazırlanıyor…'
+    }
     if(data.text){
      const follow=feed.scrollHeight-feed.clientHeight-feed.scrollTop<100
+     const status=out.parentNode.querySelector('.taskStatus')
+     if(status)status.textContent=a.model
      a.text+=data.text;markdown(out,a.text);if(follow)feed.scrollTop=feed.scrollHeight
     }
     if(data.id){current.id=data.id;chats.splice(chats.indexOf(current),1);chats.unshift(current);done=true;a.note=[data.truncated?'Yanıt sınırına ulaşıldı.':'',data.removed?data.removed+' eski tur bağlamdan çıkarıldı.':''].join(' ').trim()}

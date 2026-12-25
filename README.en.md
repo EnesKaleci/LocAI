@@ -1,6 +1,6 @@
-# LocAI · v1.1.0
+# LocAI · v1.2.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -14,15 +14,25 @@ cd LocAI
 .\LocAI.cmd
 ~~~
 
-The first launch downloads about 16 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+The first launch downloads about 18.26 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
 
-## Alternative offline installation
+## Vision and task routing
 
-1. Download the numbered ZIP parts, `LocAI-1.1.0.parts.json` and `Join-LocAI.ps1` from the same release into an empty folder. GitHub's source archive contains code only.
-2. Review the script and run `.\Join-LocAI.ps1` in PowerShell from that folder. It checks each part and the joined ZIP against the SHA-256 manifest. Keep approximately 50 GB free for the parts, ZIP and extraction.
-3. Extract to a short, new path. Run **LocAI.cmd** and open [the local UI](http://127.0.0.1:8000/). Use **LocAI-Kapat.cmd** to stop the server. Closing a tab leaves it running.
+Open **Görsel** to choose a photo, capture a camera frame or share a screen. Inspect the preview and click **Analiz et**. Select **Metni oku** for OCR. Images and answers stay out of chat history. Screen capture stops after one frame. The camera stops after capture or 60 seconds. Verify text and numbers manually.
 
-Reference setup: Windows 11 x64, Ryzen 5 3600, 16 GB RAM, RTX 3060 Ti 8 GB and SSD. The packaged CUDA build requires a compatible NVIDIA driver. Browser microphone permission is required for voice input. Windows Turkish speech is optional for fallback. Other machines may perform differently.
+Automatic mode can route two explicit sequential tasks to different models. Try “12 çarpı 8 hesapla, ardından Python kodunu yaz”. POST /chat/plan previews routing without starting inference. This rule-based pipeline does not execute commands.
+
+## Upgrade and offline setup
+
+Stop LocAI, run git pull --ff-only in the clone and launch LocAI.cmd. The launcher reuses the installed base and adds about 2.28 GB of vision models.
+
+For offline setup, bring the latest source and all numbered parts from two releases into the target computer. Place the 40 ZIP parts from [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) and 13 vision parts from [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) in the same folder. Run this command from the checkout. Use LocAI.cmd to start and LocAI-Kapat.cmd to stop.
+
+~~~powershell
+.\tools\Setup-LocAI.ps1 -OfflineFolder D:\LocAI-parts
+~~~
+
+Reference system: Windows 11 x64, 16 GB RAM, RTX 3060 Ti 8 GB. The packaged build needs a CUDA 13.5 compatible NVIDIA driver.
 
 ## How it works
 
@@ -45,7 +55,7 @@ All three language models use Q4_K_M quantization. The server loads one model at
 
 ## Development
 
-Clone the repository and use Python 3.13, Node.js and npm on Windows. Copy the models and runtime directories from the verified release into the checkout. The developer launcher uses the virtual environment. Dependencies may require internet on first install.
+Clone the repository and use Python 3.13, Node.js and npm on Windows. Run the setup script before creating the virtual environment. The developer launcher uses the virtual environment. Dependencies may require internet on first install.
 
 ```powershell
 git clone https://github.com/EnesKaleci/LocAI.git
@@ -80,7 +90,7 @@ POST /chat and /chat/stream accept model values auto, general, code or reason. R
 
 ## Project history and limits
 
-M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Mobile access, camera analysis, autonomous agents and encrypted storage are prospective features.
+M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Mobile access, autonomous agents and encrypted storage are prospective features.
 
 Local endpoints have no authentication. Keep ports 8000 and 8080 on loopback. A new installation stores unencrypted text in memory/locai.sqlite3. Stop the app before backing it up. No personal chats, notes, screenshots, logs or old backups are included. Review generated answers before relying on them.
 

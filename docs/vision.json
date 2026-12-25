@@ -1,0 +1,83 @@
+[
+  {
+    "name": "Qwen3VL-2B-Instruct-Q8_0.gguf",
+    "size": 1834427424,
+    "hash": "1e8db19207c8ce0733ddd78c2eff8a9e22c27c82f4443df94c25792ed8fe04f2",
+    "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/Qwen3VL-2B-Instruct-Q8_0.gguf",
+    "parts": [
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.001",
+        "size": 201326592,
+        "sha256": "cc2aa7a51b0bbb595e0a0dcd2e1f2a6ff9b96bca045dd0e992e8b86e2fde5eaa"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.002",
+        "size": 201326592,
+        "sha256": "1e62bcdb1fe6eef660c350990912ad6f054902461a1c4dc1cd4307a48df6a572"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.003",
+        "size": 201326592,
+        "sha256": "f382cb6d27f472f6df4ee1f0111a981cbcd607d5591cfe109ad0b8d2e8a67926"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.004",
+        "size": 201326592,
+        "sha256": "56472b402b00bb44f48335266dcdbe7fcb4f12df03e1496e8bacaf8bbd23986a"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.005",
+        "size": 201326592,
+        "sha256": "92ff47e650b3631923b5962aac77c6145d037618934f4ad313e07cd6b244008c"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.006",
+        "size": 201326592,
+        "sha256": "c2001736616c7436e10fc3fcf9a8f50a080c881ce4561afb14b994fc91c01389"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.007",
+        "size": 201326592,
+        "sha256": "c5c8cfb53d53cd4d89ec66d2ac1dd73e4f7b96caac3c78dbc32906a748ff3403"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.008",
+        "size": 201326592,
+        "sha256": "ca0d4c8d682314bc03bd598aaac9c962f923eed5e4f70d1a0253e41415b2ebfb"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.009",
+        "size": 201326592,
+        "sha256": "60efff4e9aa7d432c7c8d92e71533cc2e2c518ab1198ff470d60307c5cf6bf04"
+      },
+      {
+        "name": "Qwen3VL-2B-Instruct-Q8_0.gguf.010",
+        "size": 22488096,
+        "sha256": "e97844188cb6ebd2b3885cce3f1df0ff7ad49f39775f09787d9b677c8900953a"
+      }
+    ]
+  },
+  {
+    "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+    "size": 445053216,
+    "hash": "f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82",
+    "url": "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+    "parts": [
+      {
+        "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf.001",
+        "size": 201326592,
+        "sha256": "ccd099eef3ec0786d43c22e514202f063c37437f959388ad0d2a7da4889036bd"
+      },
+      {
+        "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf.002",
+        "size": 201326592,
+        "sha256": "fe447a04438d783f43e7e7b192ad649adeaba81ec3931991eda19609b80f68ac"
+      },
+      {
+        "name": "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf.003",
+        "size": 42400032,
+        "sha256": "739cdeb297e29934d44fb30b2e99aac66c5ced8361f0fffb038a61b7772bb99b"
+      }
+    ]
+  }
+]

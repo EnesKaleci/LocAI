@@ -59,7 +59,7 @@ expected={
     "models/ggml-small-q5_1.bin":"ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"}
 add("docs/1.1.0.md")
 add("docs/models-1.1.json")
-for item in json.loads((ROOT/"docs/models-1.1.json").read_text()):
+for item in json.loads((ROOT/"docs/models-1.1.json").read_text()) + json.loads((ROOT/"docs/vision.json").read_text()):
     key="models/"+item["name"]
     add(str(BASE/key),key)
     expected[key]=item["hash"]

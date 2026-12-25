@@ -11,3 +11,5 @@ The MIT license for LocAI does not relicense any of these components. Check the 
 - [Piper 1.9.2](https://pypi.org/project/piper-tts/1.9.2/) · GPL-3.0-or-later. [Source archive](https://files.pythonhosted.org/packages/00/f2/633a801ee423c0d8c37f7e18ef9499c1b4fd86bd17e67bcfd4c4801a69e4/piper_tts-1.9.2.tar.gz). Package notices are in the Python distribution metadata.
 - [Piper Turkish DFKI](https://huggingface.co/rhasspy/piper-voices/blob/main/tr/tr_TR/dfki/medium/MODEL_CARD) · [DFKI open Turkish data](https://github.com/marytts/dfki-ot-data/) under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Original voice and model card included unchanged for personal, non-commercial use.
 - Python, Node.js, installed Python and npm dependencies retain their respective notices. See runtime/py/LICENSE.txt, docs/licenses, requirements.lock and frontend/package-lock.json. Lucide, Manrope, DOMPurify and Marked notices are in frontend/public.
+
+- [Qwen3-VL 2B Instruct GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) · Qwen, Apache 2.0. Original Q8_0 weights and projector split for transport. See docs/vision.json.

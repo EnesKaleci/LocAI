@@ -128,3 +128,18 @@ dialog select{max-width:72%;font:inherit;border:1px solid var(--line);border-rad
 dialog select option{background:Canvas;color:CanvasText}
 #modeName{font-weight:700}
 dialog:first-of-type{max-height:90dvh;overflow:auto}
+#visionOpen{color:var(--accent);border:1px solid var(--line);border-radius:18px;font-size:13px;padding:8px;gap:6px}
+#vision{width:min(570px,92vw);max-height:90dvh;overflow:auto}
+#vision [hidden]{display:none!important}
+#vision .sources{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#vision .sources button,#visionCopy,#takeFrame{background:var(--tint);color:var(--accent);justify-content:center;gap:6px;font-size:13px;border-radius:11px}
+#vision .preview{position:relative;margin-top:14px;border-radius:12px;background:var(--side);padding:8px}
+#vision video,#vision canvas{display:block;object-fit:contain;width:100%;max-height:32vh;height:auto;margin:auto}
+#takeFrame{margin:8px auto}
+#discardFrame{position:absolute;top:10px;right:10px;background:#16191b;color:white;border-radius:9px}
+#visionQuestion{width:100%;padding:12px 4px;font-size:14px}
+#visionRun{margin:10px 0;background:var(--accent);color:#11332c;justify-content:center;font-weight:700;width:100%;border-radius:12px}
+#vision button:disabled{opacity:.5;cursor:default}
+#visionState,#vision small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
+#visionAnswer pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;max-height:28vh;overflow:auto;user-select:text}
+@media(max-width:650px){#visionOpen span{display:none}.tools{flex-wrap:wrap}#vision .sources button{flex-direction:column;padding:8px 2px}}

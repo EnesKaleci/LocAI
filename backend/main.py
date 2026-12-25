@@ -8,10 +8,10 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from core import settings as cfg
-from core.model import generate
+from core import manager
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.1.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.2.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 store.initialize()
@@ -68,11 +68,15 @@ async def chat(data: Chat):
     async with lock:
         sid = data.session_id or uuid4()
         old = store.history(data.session_id)
-        key = routing.choose(data.message, old, data.documents, data.model)
-        async with lifecycle.active(key):
-            history, truncated = await generate(old, data.message, data.documents, key)
+        steps = []
+        async for item in manager.run(old,data,False):
+            if isinstance(item,dict):
+                steps.append(item)
+                key = item["model_key"]
+            else:
+                history,truncated = item
         store.append(sid, history, key)
-        return {"model_key": key, "model_name": routing.NAMES[key], "session_id": sid, "answer": history[-1]["content"], "truncated": truncated,
+        return {"steps":steps, "model_key": key, "model_name": routing.NAMES[key], "session_id": sid, "answer": history[-1]["content"], "truncated": truncated,
                 "removed_turns": (len(old) + 2 - len(history)) // 2}
 
 
@@ -88,7 +92,7 @@ import json
 from pathlib import Path
 from fastapi.responses import StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from core.model import events
+
 
 
 @app.middleware("http")
@@ -97,14 +101,14 @@ async def restrict_resources(request, call_next):
     response.headers["Content-Security-Policy"] = (
         "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
         "connect-src 'self'; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'")
+    response.headers["Permissions-Policy"] = "camera=(self), microphone=(self), display-capture=(self)"
     response.headers["Cache-Control"] = "no-store"
     return response
 
 
-async def managed_events(old, data, key):
-    async with lifecycle.active(key):
-        async for item in events(old, data.message, documents=data.documents, key=key):
-            yield item
+@app.post("/chat/plan")
+async def preview(data: Chat):
+    return manager.plan(data,store.history(data.session_id))
 
 
 @app.post("/chat/stream")
@@ -117,10 +121,11 @@ async def stream_chat(data: Chat):
             sid = data.session_id or uuid4()
             try:
                 old = store.history(data.session_id)
-                key = routing.choose(data.message, old, data.documents, data.model)
-                yield json.dumps({"model_key":key,"model_name":routing.NAMES[key]}) + "\n"
-                async for item in managed_events(old, data, key):
-                    if isinstance(item, str):
+                async for item in manager.run(old,data,True):
+                    if isinstance(item,dict):
+                        key = item["model_key"]
+                        yield json.dumps(item) + "\n"
+                    elif isinstance(item, str):
                         yield json.dumps({"text": item}) + "\n"
                     else:
                         history, truncated = item
@@ -165,6 +170,18 @@ async def edit(key: int, note: Note):
 @app.delete("/memories/{key}")
 async def forget(key: int):
     return store.change(key=key)
+
+
+from typing import Literal
+from backend import vision
+
+
+@app.post("/vision/{mode}")
+async def inspect_image(request: Request, mode: Literal["photo","screen","ocr"]):
+    if lock.locked():
+        raise HTTPException(429, "Model meşgul. Yanıtı bekle.")
+    async with lock:
+        return await vision.analyze(request,mode)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parents[1]/"frontend"/"public",

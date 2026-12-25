@@ -5,8 +5,8 @@ from fastapi import HTTPException
 from core import settings as cfg
 
 
-async def events(history, question, stream=True, documents=(), key='general'):
-    system = cfg.SYSTEM
+async def events(history, question, stream=True, documents=(), key='general', instruction=''):
+    system = cfg.SYSTEM + ("\n"+instruction if instruction else "")
     limit = {"reason":1536, "code":1024}.get(key,cfg.OUTPUT)
     if key == "code":
         system += " Kod örneklerini Markdown kod bloğunda ver. Açıklamaları Türkçe yaz."
