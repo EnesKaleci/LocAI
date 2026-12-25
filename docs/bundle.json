@@ -1,0 +1,205 @@
+{
+  "sha256": "e7eefbf66b110baf9e7802394f70e6c2e201eaae5818e786b34950690ec71c5b",
+  "parts": [
+    {
+      "name": "LocAI-1.1.0.zip.001",
+      "sha256": "833452376e37e8affa5d1fcd94b60bde1c0fe9a30da769161d02571cc5585f6a",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.002",
+      "sha256": "419b9abff3907b2cb762272456f9a4f59491e90543c3ab01f7e97379fb8d5589",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.003",
+      "sha256": "ada3e26bbeec782ce24a6d125ed63ef57193a7fe02b160b27f31aff68b903210",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.004",
+      "sha256": "150d2cb5625b10ca005c53e384326e751e36c8a2c73e13030de657054b709bb3",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.005",
+      "sha256": "44a227cc027e7b6422d35574acc0db71932cef4d9ca497bc9c9ab52bfc174587",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.006",
+      "sha256": "77616564f153d67d86686a1334fa8078dff4ff906eb959f7f43342e8b1e0ab7d",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.007",
+      "sha256": "69aa9cb58aeef2858d4ccfea56e1dc655beb1b1d9f9e91545e6e06c9e5428d8a",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.008",
+      "sha256": "ae97dc5a7e2c8402706bdb3599965569b9a96af870c4fb81746f960f001a6f71",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.009",
+      "sha256": "e14646b13b6f88b4f42109a01b1d08dfa69c41e96b4fc4ecc4db91dbfacb80d4",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.010",
+      "sha256": "934cc91b01d1478c53d9d437feaf7f604cdafaa624add6833f0c76cf5c97fc07",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.011",
+      "sha256": "de6618f2de637469e01d41d6aaaa3fc2c74f4c8c3d1fc470ada4cd96c397928e",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.012",
+      "sha256": "d7be7acf0a9ed3bb09d8e132a4c2062adc9d01791ae638a53d4bc3aeb8d2f2ab",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.013",
+      "sha256": "fa0a111555aac3b1755eb951af740be253ae87f22f5a4afef80f118b83208fa5",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.014",
+      "sha256": "b0ccd4e33968dcea31654fe03acdb8714019bafc79ebbb4de7c0f0927d9ac3f5",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.015",
+      "sha256": "946479f049c56f8dd93ab00f5a4b3545c208a40f8284075fdcf8840ee6752e58",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.016",
+      "sha256": "feaefc81ced361fa69c2fd473ee60cdbdcb860fe1fd5edfba7815673e65de9c6",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.017",
+      "sha256": "39d61ea54b4832cfe094d8e0817b0100cdd708024dc4dcd8cee13ce58525d2b0",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.018",
+      "sha256": "a81474b898c5f26534c18ce4797d20fb492a5691019874d583f38ad24254bf31",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.019",
+      "sha256": "1fc6a30e578ba20e55d1b6b7879faa8111db4142dcf20deca655076024017f94",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.020",
+      "sha256": "9ca050e60e82297aeabcf11ae8db8170c706e17b367f62a61ff585d6ebbae72a",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.021",
+      "sha256": "bcfcb4e9de0f170edebbcbaf04a9b9ee80e8298ade1151f7b7970fd6ae70c663",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.022",
+      "sha256": "04abf726282379647deb649baf3cf1d154b277043775455c687b8bcba14047be",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.023",
+      "sha256": "7524a176972dcc88bc07666804dec380d23f0b68baf09789a14a0bf749f1c473",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.024",
+      "sha256": "1702c166a2bd13ce6532518a3e954b11d1b210014b8f27ab5e55ea754121b7b0",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.025",
+      "sha256": "7305826db295db31cb9e04312a264ffedaa9cbcad336abccbbb18289e09d0c5c",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.026",
+      "sha256": "ac997e522d7e9132369c052eadc1aec5a0a277af619cb1755fcf811e50bd284b",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.027",
+      "sha256": "368028773c4d453c857b9e177ed7d428aec2cd93d52a6f3bea993f632e7b4beb",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.028",
+      "sha256": "99bde941ad18f19fcb0958ce284cf08a4be6c60366f4fed88cb05bea1db520fe",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.029",
+      "sha256": "c304d1c8930cf58d92ab7af2a270a978a610946164c3ff5e1c7408bef390a4c2",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.030",
+      "sha256": "ba5dc6aa571d1f4a1550fce55d8d71d782a2f5bb745fe708393ddd21588765f2",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.031",
+      "sha256": "80175c0797555a43d2297d8d4f2ba727e9a1af50c63cfa37ce93ba176767b487",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.032",
+      "sha256": "6bb487aebae8efc9035bfd48e56a878fd8062e9c5914e360075a693783d8ba52",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.033",
+      "sha256": "3b711541153279097f06767fc10c37d1863ed4eddcad8ca8c6ac7b908930c9a6",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.034",
+      "sha256": "7f87a797f62df040727a8f9141c897bc66d6d9bc05f43b985f3e097656e39f45",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.035",
+      "sha256": "4d15d931d519f292bf08a11f73864cd7b12031d6f8a6dd490cb388ea14d5bbe3",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.036",
+      "sha256": "e70ccee682b049edffaf8535174dbe015733ea1d6475a59eacb397e72ced328e",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.037",
+      "sha256": "746b758cfb7c76a0a3596f51d0ea9f8e00597bd645668374645d8477e6075cb7",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.038",
+      "sha256": "5afdcb32ab269554bb1221479b1da6437ab6ddd8375094bd66784cdf424ea4fb",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.039",
+      "sha256": "83bdee4c63a01152cb57e01f0507690d57c7faf95814c67c23bce42a8a67fd29",
+      "size": 402653184
+    },
+    {
+      "name": "LocAI-1.1.0.zip.040",
+      "sha256": "56eb6665367e8e4a38814943170625996dddbdb7e41f372d0422858264dcd0a3",
+      "size": 272300597
+    }
+  ]
+}

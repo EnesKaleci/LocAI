@@ -6,7 +6,19 @@ LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zek
 
 [Katkı rehberi](CONTRIBUTING.md) · [Güvenlik](SECURITY.md) · [MIT](LICENSE) · [Üçüncü taraflar](THIRD_PARTY.md)
 
-## Hızlı kurulum
+## Klonla ve çalıştır
+
+Windows 11 x64 ve uyumlu NVIDIA sürücüsüyle aşağıdaki komutları PowerShell'de çalıştır.
+
+~~~powershell
+git clone https://github.com/EnesKaleci/LocAI.git
+cd LocAI
+.\LocAI.cmd
+~~~
+
+İlk açılışta GitHub Releases üzerinden yaklaşık 16 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Alternatif çevrimdışı kurulum
 
 1. **Releases → v1.1.0** altında tüm numaralı ZIP parçalarını, `LocAI-1.1.0.parts.json` ve `Join-LocAI.ps1` dosyalarını aynı boş klasöre indir. GitHub'ın otomatik kaynak kodu ZIP'i modelleri içermez.
 2. O klasörde PowerShell aç. Aşağıdaki komut her parçanın ve birleşik ZIP'in SHA-256 değerini denetler.

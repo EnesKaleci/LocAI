@@ -4,7 +4,19 @@
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
-## Run locally
+## Clone and run
+
+On Windows 11 x64 with a compatible NVIDIA driver, run in PowerShell:
+
+~~~powershell
+git clone https://github.com/EnesKaleci/LocAI.git
+cd LocAI
+.\LocAI.cmd
+~~~
+
+The first launch downloads about 16 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Alternative offline installation
 
 1. Download the numbered ZIP parts, `LocAI-1.1.0.parts.json` and `Join-LocAI.ps1` from the same release into an empty folder. GitHub's source archive contains code only.
 2. Review the script and run `.\Join-LocAI.ps1` in PowerShell from that folder. It checks each part and the joined ZIP against the SHA-256 manifest. Keep approximately 50 GB free for the parts, ZIP and extraction.
