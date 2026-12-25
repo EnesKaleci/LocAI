@@ -11,10 +11,13 @@ from core import settings as cfg
 from core import manager, recall
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.4.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.5.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
+from backend import data_tools
 store.initialize()
+data_tools.initialize()
+app.include_router(data_tools.router)
 knowledge.initialize()
 app.include_router(knowledge.router)
 app.include_router(recall.router)

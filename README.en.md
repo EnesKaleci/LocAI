@@ -1,6 +1,6 @@
-# LocAI · v1.4.0
+# LocAI · v1.5.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.4.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.5.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,14 @@ cd LocAI
 ~~~
 
 The first launch downloads about 18.26 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Data and planning · M15
+
+Open **Veri ve planlama** in the sidebar. Choose an XLSX or CSV file with headers, a worksheet, label and value columns, number format and chart type. Statistics cover all numeric rows. Charts show the first 24 numeric values. Review the summary draft before sending it to chat. Sent messages enter local history.
+
+Limits are 8 MB, 10,000 data rows, 100 columns and 150,000 cells. No legacy XLS, encrypted workbooks or macros. Formulas are never evaluated. Cached values may be stale and dates may appear as serial numbers. Use UTF-8 or Windows-1254 CSV files.
+
+Under **Takvim ve görevler**, choose a date and enter a task and time. Click a title to edit. Tasks persist in local SQLite. Reminders appear inside the app only while the tab is open. They do not wake the computer. This release was published without testing.
 
 ## Personal memory · M14
 

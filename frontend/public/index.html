@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"></head>
 <body>
 <aside>
 <header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
 <button id="fresh"><i data-lucide="square-pen"></i>Yeni sohbet<span>Ctrl K</span></button>
 <label class="search"><i data-lucide="search"></i><input id="query" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara"></label>
 <h4>SOHBETLER</h4><nav></nav>
-<footer><button id="shortcuts"><i data-lucide="monitor"></i>Bilgisayar</button><button id="library"><i data-lucide="library"></i>Bilgi tabanı</button><button id="memory"><i data-lucide="brain"></i>Kişisel hafıza</button><button id="prefs"><i data-lucide="settings-2"></i>Ayarlar</button><div class="user"><b>L</b><div>LocAI<small>Yerel profil</small></div><i data-lucide="shield-check"></i></div></footer>
+<footer><button id="openData"><i data-lucide="chart-column"></i>Veri ve planlama</button><button id="shortcuts"><i data-lucide="monitor"></i>Bilgisayar</button><button id="library"><i data-lucide="library"></i>Bilgi tabanı</button><button id="memory"><i data-lucide="brain"></i>Kişisel hafıza</button><button id="prefs"><i data-lucide="settings-2"></i>Ayarlar</button><div class="user"><b>L</b><div>LocAI<small>Yerel profil</small></div><i data-lucide="shield-check"></i></div></footer>
 </aside>
 <div id="shade"></div>
 <main>
@@ -26,7 +26,7 @@
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.4.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.5.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -107,7 +107,33 @@
 <div id="visionAnswer" hidden><pre></pre><button id="visionCopy">Kopyala</button></div>
 <small>Qwen3-VL 2B · Yerel işlem · Küçük yazıları ve sayıları doğrula.</small>
 </dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script></body></html>
+<button id="dueNotice" hidden role="status"></button>
+<dialog id="dataPanel" aria-label="Veri ve planlama">
+<header>Veri ve planlama<button id="closeData" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<div class="drow"><button id="dataTab" aria-pressed="true">Tablo analizi</button><button id="agendaTab" aria-pressed="false">Takvim ve görevler</button></div>
+<section id="tables">
+<p>İlk satır başlık kabul edilir. Dosya yalnızca bu bilgisayarda işlenir ve arşive kaydedilmez.</p>
+<label>Excel veya CSV · 8 MB<input id="dataFile" type="file" accept=".xlsx,.csv"></label>
+<label id="sheetWrap" hidden>Sayfa<select id="sheetChoice"></select></label>
+<div id="dataResult" hidden>
+<div class="drow"><label>Sayı biçimi<select id="decimalChoice"><option value="tr">1.234,56</option><option value="en">1,234.56</option></select></label></div>
+<div class="drow"><label>Etiket<select id="labelCol"></select></label><label>Değer<select id="valueCol"></select></label>
+<select aria-label="Grafik türü" id="plotType"><option value="bar">Sütun</option><option value="line">Çizgi</option></select></div>
+<div id="figures"></div><small id="dataInfo"></small>
+<canvas id="dataPlot" width="960" height="350" aria-label="Seçili değerler"></canvas>
+<button id="askData">Özeti sohbet taslağına aktar</button>
+<details><summary>İlk 20 satır</summary><div id="dataPreview"></div></details>
+<small>Excel biçimleri uygulanmaz. Tarihler seri numarası olabilir. Formüller çalıştırılmaz, varsa kayıtlı sonuç okunur.</small>
+</div></section>
+<section id="agenda" hidden>
+<div class="drow"><input id="taskName" maxlength="180" placeholder="Görev adı" aria-label="Görev adı"><input id="taskDue" type="datetime-local" aria-label="Görev zamanı"></div>
+<div class="drow"><button id="saveTask">Görev ekle</button><button id="cancelTask" hidden>Vazgeç</button></div>
+<small>Hatırlatmalar LocAI sekmesi açıkken görünür. Saatler cihazın yerel saatidir.</small>
+<div class="drow"><button id="backMonth" aria-label="Önceki ay">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Sonraki ay">›</button><button id="allDays">Tümü</button></div>
+<div id="calendarGrid"></div><div id="taskList"></div>
+</section><p id="dataError" role="alert"></p>
+</dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script></body></html>
 
 
 

@@ -1,0 +1,29 @@
+#dataPanel{width:min(830px,95vw);max-height:90dvh;overflow:auto}
+#dataPanel [hidden],#dueNotice[hidden]{display:none!important}
+#dataPanel .drow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+#dataPanel :is(button,input,select){font-size:14px;min-width:0;max-width:100%;border-radius:10px}
+#dataPanel :is(input:not([type=checkbox]),select){padding:10px;border:1px solid var(--line);background:var(--box)}
+#dataPanel label{flex-wrap:wrap;padding:8px 0;min-width:0}
+#dataPanel .drow label{flex:1 1 160px}
+#dataPanel select{max-width:100%;text-overflow:ellipsis}
+#dataPanel button[aria-pressed=true],#saveTask,#askData,#dueNotice{color:var(--accent);background:var(--tint)}
+#dataPanel small{color:var(--muted);line-height:1.6}
+#figures{display:grid;gap:7px;grid-template-columns:repeat(auto-fit,minmax(116px,1fr))}
+#figures div{padding:12px;background:var(--side);border-radius:12px;overflow-wrap:anywhere}
+#figures strong{display:block;font-size:17px;margin:7px 0}
+#dataPlot{width:100%;height:auto;max-height:320px;background:#151a20;border-radius:12px;margin:14px auto}
+#dataPreview{max-height:270px;overflow:auto}
+#dataPreview table{border-collapse:collapse;font-size:13px}
+#dataPreview :is(td,th){border:1px solid var(--line);padding:8px;max-width:220px;overflow-wrap:anywhere}
+#dataPanel summary{cursor:pointer;margin:15px 0}
+#taskName{flex:1 1 200px}
+#calendarGrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+#calendarGrid button{justify-content:center;position:relative;padding:10px 0}
+#calendarGrid .hasTask::after{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);position:absolute;bottom:2px}
+#calendarGrid .today{outline:1px solid var(--accent)}
+#monthTitle{margin:auto}
+#taskList .drow{border-top:1px solid var(--line);padding-top:5px}
+#taskList button:first-of-type{flex:1;text-align:left;overflow-wrap:anywhere}
+#dueNotice{position:fixed;bottom:12px;left:12px;z-index:6;border:1px solid var(--accent);box-shadow:0 5px 22px #0003;font-size:13px}
+#dataError{color:var(--accent)}
+@media(max-height:760px){aside{overflow:auto}nav{min-height:60px}}

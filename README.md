@@ -1,6 +1,6 @@
-# LocAI · v1.4.0
+# LocAI · v1.5.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.4.0) · [Sürüm notları](docs/M14.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.5.0) · [Sürüm notları](docs/M15.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,14 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 18,26 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Veri ve planlama · M15
+
+Sol menüden **Veri ve planlama** bölümünü aç. Başlıklı XLSX veya CSV seç. Excel sayfasını, etiket ve değer sütunlarını, sayı biçimini ve grafik türünü belirle. Toplam, ortalama, medyan, minimum ve maksimum tüm sayısal satırlardan hesaplanır. Grafik ilk 24 sayıyı gösterir. Sohbet taslağına aktarılan özeti göndermeden önce incele. Gönderilen mesajlar geçmişte saklanır.
+
+8 MB, 10.000 veri satırı, 100 sütun ve 150.000 hücre sınırı vardır. Şifreli dosyalar, XLS ve makrolar desteklenmez. Formüller çalıştırılmaz. Kayıtlı sonuçlar eski olabilir. Excel tarihleri seri numarası olarak görülebilir. CSV için UTF-8 veya Windows-1254 kullan.
+
+**Takvim ve görevler** sekmesinde bir gün seç, görev adı ve saat gir. Görev adına tıklayarak düzenle. Görevler yerel SQLite veritabanında saklanır. Hatırlatma yalnızca LocAI sekmesi açıkken uygulama içinde görünür. Bilgisayarı uyandırmaz. Bu sürüm test edilmeden yayımlandı.
 
 ## Kişisel hafıza · M14
 
