@@ -1,6 +1,6 @@
-# LocAI · v1.9.0
+# LocAI · v2.0.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.9.0) · [Sürüm notları](docs/M19.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.0.0) · [Sürüm notları](docs/M20.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,14 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Ajanlar ve çevrimdışı paketler · M20
+
+**Ajanlar ve görevler** ekranında hedefi yaz, uzmanı seç ve **Sıraya ekle** düğmesine bas. Sıfır dakika hemen başlatır. Görevler 24 saate kadar ertelenebilir. Planlama, uzman yanıtı, denetim ve son düzenleme aynı yerel motoru sırayla kullanır. Her adımın çıktısını açabilir, görevi iptal edebilir veya sonuçları silebilirsin. Ajan iznini kapatmak bekleyen ve çalışan işleri iptal eder.
+
+Görevler yalnızca metin üretir. Model çalışırken sohbet bekleyebilir. En fazla beş etkin görev ve sonuçlarla birlikte toplam on iki kayıt tutulur. Paneli kapatınca işler sürer. LocAI kapanınca sıra ve sonuçlar silinir.
+
+[Paket yönetimi ve çevrimdışı kurulum](docs/M20.md) · İşlev testi yapılmadan yayımlandı.
 
 ## Kontrol merkezi · M19
 

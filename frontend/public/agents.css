@@ -1,0 +1,19 @@
+#agentsOpen{justify-content:flex-start;padding:9px 13px}
+#agentsOpen svg,#agentsPanel small,#agJobs p{color:var(--accent)}
+#agentsPanel{width:min(740px,95vw);max-height:90dvh;overflow:auto;background:var(--bg)}
+#agTitle{margin:4px 0}
+#agClose{margin-left:auto}
+.agFlow{padding:12px 14px;color:var(--accent);background:var(--tint);border-radius:12px;margin:16px 0;font-weight:700}
+#agGoal,#agJobs>div{background:var(--box);border:1px solid var(--line);border-radius:14px;padding:16px;width:100%}
+#agGoal{height:108px;max-height:30vh;resize:vertical}
+.agOptions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.agOptions select,#agDelay{padding:9px;border-radius:9px;background:var(--box);border:1px solid var(--line)}
+#agDelay{width:82px}
+#agRun{margin-left:auto;background:var(--accent);color:var(--bg);padding-inline:18px}
+#agentsPanel p{font-size:13px;color:var(--muted)}
+#agJobs>div{margin-top:12px;position:relative;overflow-wrap:anywhere}
+#agJobs strong{display:block;padding-right:72px;white-space:pre-wrap}
+#agJobs button{position:absolute;right:10px;top:8px;color:var(--accent)}
+#agJobs details{border-top:1px solid var(--line);padding:10px 0}
+#agJobs summary{cursor:pointer;font-weight:700}
+#agJobs pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;user-select:text;line-height:1.65}

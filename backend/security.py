@@ -14,6 +14,7 @@ from backend.desktop import origin, prompt_lock
 
 router=APIRouter(prefix="/security")
 LABELS={
+    "agents":"Ajan otomasyonu",
     "computer":"Bilgisayar işlemleri",
     "files":"Çalışma klasörü",
     "vision":"Görsel analizi",
@@ -46,6 +47,8 @@ def record(area,result):
 
 def module(path):
     path=path.rstrip("/")
+    if path == "/agents/queue":
+        return "agents"
     if path in ("/automation/cancel","/automation/power","/mobile/stop","/mobile/status"):
         return None
     if path=="/documents" or path.startswith("/data/table/"):
@@ -111,6 +114,9 @@ async def permission(request:Request,item:Permission):
             blocked.discard(item.name)
         else:
             blocked.add(item.name)
+            if item.name == "agents":
+                from backend import agents
+                agents.stop_all()
             if item.name in ("phone","voice"):
                 async with mobile.guard:
                     await mobile.shutdown()

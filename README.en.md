@@ -1,6 +1,6 @@
-# LocAI · v1.9.0
+# LocAI · v2.0.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.9.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.0.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,14 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Agents and offline packages · M20
+
+Open **Ajanlar ve görevler**, enter a goal, select a specialist and press **Sıraya ekle**. Zero starts immediately. Delay a job by up to 24 hours. Planning, drafting, review and revision share the local inference engine sequentially. Expand individual outputs, cancel a job or delete a result. Revoking agent permission cancels queued and running jobs.
+
+Agents produce text only. Chat may be busy during inference. The session holds up to five active jobs and twelve entries including results. Closing the panel keeps jobs running. Stopping LocAI clears the queue and results.
+
+[Package management and offline installation](docs/M20.md) · Released without functional testing.
 
 ## Control center · M19
 
