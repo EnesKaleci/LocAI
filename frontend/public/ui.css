@@ -143,3 +143,14 @@ dialog:first-of-type{max-height:90dvh;overflow:auto}
 #visionState,#vision small{display:block;color:var(--muted);font-size:12px;margin-top:10px}
 #visionAnswer pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.65;max-height:28vh;overflow:auto;user-select:text}
 @media(max-width:650px){#visionOpen span{display:none}.tools{flex-wrap:wrap}#vision .sources button{flex-direction:column;padding:8px 2px}}
+
+#mem{overflow:auto}
+#mem details{margin:14px 0}
+#mem summary{cursor:pointer;font-weight:650}
+#mem :is(#projectName,#projectNote,#recallQuery){border:1px solid var(--line);padding:10px;width:100%;border-radius:9px;margin:6px 0;font-size:14px}
+#mem :is(#recallHits,#prefIdeas){max-height:160px;overflow:auto}
+#mem :is(#recallHits,#prefIdeas) button{text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+#mem :is(#applyProject,#suggestPrefs,#searchTurns,#saveProject),#memoryBadge{color:var(--accent);background:var(--tint);border-radius:10px;margin:6px 0}
+#memoryBadge{display:block;max-width:24vw;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;font-size:12px}
+#memoryBadge[hidden]{display:none}
+#recallStatus{color:var(--accent)}

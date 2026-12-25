@@ -10,7 +10,7 @@
 </aside>
 <div id="shade"></div>
 <main>
-<div class="bar"><button id="expand" aria-label="Paneli aç"><i data-lucide="panel-left"></i></button><button id="model"><b id="modeName">Otomatik</b><i data-lucide="chevron-down"></i></button><div id="status">Bağlanıyor</div><button id="theme" aria-label="Temayı değiştir"><i data-lucide="sun"></i></button></div>
+<div class="bar"><button id="expand" aria-label="Paneli aç"><i data-lucide="panel-left"></i></button><button id="model"><b id="modeName">Otomatik</b><i data-lucide="chevron-down"></i></button><button id="memoryBadge" hidden></button><div id="status">Bağlanıyor</div><button id="theme" aria-label="Temayı değiştir"><i data-lucide="sun"></i></button></div>
 <div id="feed"><section id="welcome">
 <canvas aria-hidden="true"></canvas>
 <h1>Merhaba<em>!</em></h1>
@@ -26,7 +26,7 @@
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.3.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.4.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -34,7 +34,20 @@
 <label>Ses<select id="voiceEngine"><option value="piper">Piper · Türkçe DFKI</option><option value="tolga">Microsoft Tolga</option></select></label><label>Bağlam sınırı<strong>4.096 token</strong></label>
 <p>Sohbetler yerel SQLite veritabanında saklanır. Uzun sohbetlerde en eski mesajlar bağlamdan çıkarılır. Yanıtlardaki önemli bilgileri doğrula.</p></dialog>
 <dialog id="mem"><header>Kişisel hafıza<button id="dismiss" aria-label="Kapat"><i data-lucide="x"></i></button></header>
-<p>Yalnızca buraya eklediğin notlar tüm sohbetlerde modele iletilir. Sohbet silindiğinde notlar korunur. Şifre veya hassas bilgi ekleme.</p>
+<p>Projeler arasında geçiş yeni sohbet açar. Kişisel notlar tüm projelerde geçerlidir. Parola veya hassas bilgi kaydetme.</p>
+<label>Geçmişten hatırla<input type="checkbox" id="recallEnabled"></label>
+<small>Bu sekmede aynı projedeki diğer sohbetlerden en fazla iki eski mesajını kullanır.</small>
+<label>Proje<select id="projectChoice"><option value="">Genel</option></select></label>
+<button id="applyProject">Seçili alanda sohbet et</button>
+<details><summary>Proje oluştur veya düzenle</summary>
+<input id="projectName" placeholder="Proje adı" maxlength="60" aria-label="Proje adı">
+<textarea id="projectNote" rows="3" maxlength="600" placeholder="Amaç, kararlar ve sıradaki işler" aria-label="Proje notu"></textarea>
+<div class="actions"><button id="saveProject">Kaydet ve seç</button><button id="forgetProject">Projeyi kaldır</button></div></details>
+<details><summary>Seçili alanda sohbet ara</summary>
+<input id="recallQuery" maxlength="200" placeholder="Anahtar sözcük" aria-label="Geçmişte ara"><button id="searchTurns">Ara</button><div id="recallHits"></div></details>
+<button id="suggestPrefs">Tüm sohbetlerden tercih öner</button><div id="prefIdeas"></div>
+<small id="recallStatus" role="status"></small>
+<h4>Kişisel notlar</h4>
 <textarea id="memo" rows="3" maxlength="250" placeholder="Örnek: Kısa açıklamaları tercih ederim." aria-label="Kişisel not"></textarea>
 <div class="actions"><small id="budget"></small><button id="cancelEdit">Vazgeç</button><button id="remember">Not ekle</button></div>
 <small id="warning" role="alert"></small><section id="entries"></section></dialog>
@@ -94,7 +107,7 @@
 <div id="visionAnswer" hidden><pre></pre><button id="visionCopy">Kopyala</button></div>
 <small>Qwen3-VL 2B · Yerel işlem · Küçük yazıları ve sayıları doğrula.</small>
 </dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script></body></html>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script></body></html>
 
 
 

@@ -1,6 +1,6 @@
 """Local task planning. No tools, desktop commands or network services."""
 import re
-from core import routing, lifecycle, model
+from core import routing, lifecycle, model, recall
 
 ROLES = {
     "Sohbet": ("general",""),
@@ -44,17 +44,18 @@ def plan(data, history):
 
 
 async def run(old,data,stream):
+    memory, recalled = recall.context(data)
     steps = plan(data,old)
     first = ""
     clipped = False
     for i,step in enumerate(steps):
         key,role = step["model_key"],step["task"]
-        yield dict(step, index=i+1, total=len(steps), manual=data.model!="auto")
+        yield dict(step, recalled=recalled, index=i+1, total=len(steps), manual=data.model!="auto")
         prompt = step["question"]
         if i:
             prompt = "Önceki görev ve yanıtı (bağlam):\n"+steps[0]["question"]+"\n"+first+"\nŞimdi yalnızca şu görevi tamamla:\n"+prompt
         async with lifecycle.active(key):
-            async for item in model.events(old,prompt,stream,data.documents,key,ROLES[role][1]):
+            async for item in model.events(old,prompt,stream,data.documents,key,ROLES[role][1]+memory):
                 if isinstance(item,str):
                     yield item
                 else:

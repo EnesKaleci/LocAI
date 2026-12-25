@@ -1,6 +1,6 @@
-# LocAI · v1.3.0
+# LocAI · v1.4.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.3.0) · [Sürüm notları](docs/M13.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.4.0) · [Sürüm notları](docs/M14.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,14 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 18,26 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Kişisel hafıza · M14
+
+Kişisel hafıza panelinde proje adı ve 600 karaktere kadar bir not kaydet. Proje değiştirmek yeni sohbet açar. Proje notu yalnızca seçili alanda, kişisel notlar ise tüm alanlarda geçerlidir. Projeyi kaldırmak notunu siler ve sohbetlerini Genel alanına taşır.
+
+**Geçmişten hatırla** başlangıçta kapalıdır. Açıldığında sekme yenilenene veya seçenek kapatılana kadar aynı alandaki son 1.500 sohbet turunda anahtar sözcük arar. Başka sohbetlerden en fazla iki kullanıcı mesajı alıntısı modele eklenir. Belge sorgularında bu bağlam kullanılmaz. Arama bölümünde soru ve cevapları bulup sohbeti açabilirsin.
+
+**Tüm sohbetlerden tercih öner** tüm alanlardaki son 200 kısa soruda belirli ifadeleri arar. Öneriye tıklamak taslak oluşturur. Yalnızca Not ekle ile kaydedilir. Şifre ve özel bilgi kaydetme. SQLite veritabanı şifresizdir. Bu sürüm test edilmeden yayımlandı.
 
 ## Dosyalar ve görevler · M13
 

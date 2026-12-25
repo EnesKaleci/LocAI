@@ -36,7 +36,14 @@ async function openChat(chat){
   select(chat)
  }catch{alert('Sohbet yüklenemedi. Sayfayı yenile.')}
 }
-let current,busy=false,controller
+let current,busy=false,controller,activeProject=''
+function memoryBadge(){
+ const b=$('#memoryBadge'),enabled=$('#recallEnabled').checked
+ b.hidden=!enabled&&!activeProject
+ b.textContent=(activeProject||'Genel')+(enabled?' · Hafıza':'')
+ b.title=b.textContent
+}
+$('#memoryBadge').onclick=()=>$('#memory').click()
 function panel(open){body.classList.toggle('open',open);body.classList.toggle('closed',!open)}
 $('#collapse').onclick=$('#shade').onclick=()=>panel(false)
 $('#expand').onclick=()=>panel(true)
@@ -111,7 +118,7 @@ function show(m){
 }
 function select(chat){
  if(busy)return
- voice.end();selected=new Set(chat?.selected||[]);updateScope();current=chat;article.replaceChildren();body.classList.toggle('chat',!!chat)
+ voice.end();selected=new Set(chat?.selected||[]);updateScope();current=chat;if(chat)activeProject=chat.project||"";memoryBadge();article.replaceChildren();body.classList.toggle('chat',!!chat)
  chat?.messages.forEach(show);list();if(innerWidth<=750)panel(false)
  box.value='';resize();feed.scrollTop=feed.scrollHeight
 }
@@ -143,13 +150,13 @@ $('form').onsubmit=async e=>{
  }
  if(task){box.value='';resize();runShortcut(task);return}
  const voiceTurn=voice.turn;controller=new AbortController();busy=true
- if(!current){current={messages:[]};chats.unshift(current)}
+ if(!current){current={messages:[],project:activeProject};chats.unshift(current)}
  const m={text:message,mine:true},a={text:''}
  current.selected=[...selected];current.messages.push(m,a);body.classList.add('chat');show(m)
  const out=show(a);out.textContent=$('#status').textContent.includes('Uykuda')?'Model uyanıyor…':'Yazıyor…';box.value='';resize();list()
  $('#send').innerHTML=icon('square');$('#send').ariaLabel='Durdur';icons();feed.scrollTop=feed.scrollHeight
  try{
-  const r=await fetch('/chat/stream',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,model:$("#route").value,documents:[...selected],session_id:current.id})})
+  const r=await fetch('/chat/stream',{method:'POST',signal:controller.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({message,model:$("#route").value,documents:[...selected],session_id:current.id,project:activeProject,recall:$("#recallEnabled").checked})})
   if(!r.ok)throw Error('İstek kabul edilmedi.')
   let buf='',done=false
   for await(const part of r.body.pipeThrough(new TextDecoderStream())){
@@ -158,7 +165,7 @@ $('form').onsubmit=async e=>{
     const data=JSON.parse(line)
     if(data.error)throw Error(data.error)
     if(data.model_name){
-     const label=data.task+' · '+data.model_name+(data.manual?' (elle)':'')
+     const label=data.task+' · '+data.model_name+(data.manual?' (elle)':'')+(data.recalled?' · '+data.recalled+' eski mesaj':'')
      a.model=a.model?a.model+' → '+label:label
      const info=out.parentNode.querySelector('.taskStatus')||add(out.parentNode,'small','')
      info.className='taskStatus'

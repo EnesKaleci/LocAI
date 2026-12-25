@@ -1,6 +1,6 @@
-# LocAI · v1.3.0
+# LocAI · v1.4.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.3.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.4.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,14 @@ cd LocAI
 ~~~
 
 The first launch downloads about 18.26 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Personal memory · M14
+
+Open Kişisel hafıza to save a project name and a note of up to 600 characters. Switching projects starts a new conversation. Project notes apply to that project. Personal notes apply across projects. Removing a project deletes its note and moves its chats into General.
+
+Geçmişten hatırla is off by default. Enable it for the current tab until reload to retrieve up to two user excerpts from other conversations by keyword, within the latest 1,500 turns of the selected project. Document queries skip this context. Search questions and answers to reopen a chat.
+
+Tüm sohbetlerden tercih öner scans the last 200 short questions across projects for preference phrases. Choose a suggestion to edit it, then explicitly save it as a global note. Avoid sensitive information. SQLite storage is unencrypted. Released without testing.
 
 ## Files and tasks · M13
 

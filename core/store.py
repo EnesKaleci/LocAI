@@ -26,10 +26,13 @@ def initialize():
         CREATE TABLE IF NOT EXISTS turns(
             id INTEGER PRIMARY KEY, sid TEXT NOT NULL, question TEXT NOT NULL,
             answer TEXT NOT NULL, kept INTEGER NOT NULL, created TEXT DEFAULT CURRENT_TIMESTAMP);
+        CREATE TABLE IF NOT EXISTS projects(name TEXT PRIMARY KEY,note TEXT NOT NULL);
         CREATE INDEX IF NOT EXISTS by_chat ON turns(sid,id);
         CREATE TABLE IF NOT EXISTS notes(
             id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL);
         """)
+        if "project" not in {row[1] for row in db.execute("PRAGMA table_info(turns)")}:
+            db.execute("ALTER TABLE turns ADD COLUMN project TEXT NOT NULL DEFAULT ''")
         if "model_key" not in {row[1] for row in db.execute("PRAGMA table_info(turns)")}:
             db.execute("ALTER TABLE turns ADD COLUMN model_key TEXT NOT NULL DEFAULT 'general'")
 
@@ -37,7 +40,7 @@ def initialize():
 def titles():
     with connection() as db:
         return [dict(row) for row in db.execute("""
-            SELECT t.sid AS id, substr(t.question,1,100) AS title FROM turns t
+            SELECT t.sid AS id, substr(t.question,1,100) AS title, t.project FROM turns t
             JOIN (SELECT min(id) first_id, max(id) last_id FROM turns GROUP BY sid) s
             ON t.id=s.first_id ORDER BY last_id DESC""")]
 
@@ -56,10 +59,10 @@ def history(sid, full=False):
             {"role":"user","content":q}, {"role":"assistant","content":a,"model_key":k})]
 
 
-def append(sid, messages, key='general'):
+def append(sid, messages, key='general', project=''):
     with connection() as db:
-        db.execute("INSERT INTO turns(sid,question,answer,kept,model_key) VALUES(?,?,?,?,?)",
-                   (str(sid), messages[-2]["content"], messages[-1]["content"], len(messages)//2,key))
+        db.execute("INSERT INTO turns(sid,question,answer,kept,model_key,project) VALUES(?,?,?,?,?,?)",
+                   (str(sid), messages[-2]["content"], messages[-1]["content"], len(messages)//2,key,project))
 
 
 def remove(sid):

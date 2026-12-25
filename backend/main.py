@@ -8,15 +8,16 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from core import settings as cfg
-from core import manager
+from core import manager, recall
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.3.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.4.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 store.initialize()
 knowledge.initialize()
 app.include_router(knowledge.router)
+app.include_router(recall.router)
 from backend.voice import router as voice_router
 app.include_router(voice_router)
 from backend.automation import router as automation_router
@@ -40,6 +41,8 @@ class Chat(BaseModel):
     model: routing.Choice = "auto"
     documents: list[int] = Field(default_factory=list, max_length=10)
     message: str = Field(min_length=1, max_length=12000)
+    project: str = Field(default="",max_length=60)
+    recall: bool = False
     session_id: UUID | None = None
 
 
@@ -77,7 +80,7 @@ async def chat(data: Chat):
                 key = item["model_key"]
             else:
                 history,truncated = item
-        store.append(sid, history, key)
+        store.append(sid, history, key, data.project)
         return {"steps":steps, "model_key": key, "model_name": routing.NAMES[key], "session_id": sid, "answer": history[-1]["content"], "truncated": truncated,
                 "removed_turns": (len(old) + 2 - len(history)) // 2}
 
@@ -131,7 +134,7 @@ async def stream_chat(data: Chat):
                         yield json.dumps({"text": item}) + "\n"
                     else:
                         history, truncated = item
-                        store.append(sid, history, key)
+                        store.append(sid, history, key, data.project)
                         yield json.dumps({"id": str(sid), "truncated": truncated,
                                           "removed": (len(old)+2-len(history))//2}) + "\n"
             except HTTPException as exc:
