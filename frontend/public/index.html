@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"></head>
+<body>
+<aside>
+<header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
+<button id="fresh"><i data-lucide="square-pen"></i>Yeni sohbet<span>Ctrl K</span></button>
+<label class="search"><i data-lucide="search"></i><input id="query" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara"></label>
+<h4>SOHBETLER</h4><nav></nav>
+<footer><button id="shortcuts"><i data-lucide="monitor"></i>Bilgisayar</button><button id="library"><i data-lucide="library"></i>Bilgi tabanı</button><button id="memory"><i data-lucide="brain"></i>Kişisel hafıza</button><button id="prefs"><i data-lucide="settings-2"></i>Ayarlar</button><div class="user"><b>L</b><div>LocAI<small>Yerel profil</small></div><i data-lucide="shield-check"></i></div></footer>
+</aside>
+<div id="shade"></div>
+<main>
+<div class="bar"><button id="expand" aria-label="Paneli aç"><i data-lucide="panel-left"></i></button><button id="model"><b id="modeName">Otomatik</b><i data-lucide="chevron-down"></i></button><div id="status">Bağlanıyor</div><button id="theme" aria-label="Temayı değiştir"><i data-lucide="sun"></i></button></div>
+<div id="feed"><section id="welcome">
+<canvas aria-hidden="true"></canvas>
+<h1>Merhaba<em>!</em></h1>
+<p>Bugün ne üzerinde çalışalım?</p>
+</section><article></article></div>
+<div id="dock">
+<div id="powerAlert" hidden><span></span><button id="cancelPower" type="button">İptal et</button></div><div id="voiceStatus" role="status"></div><form><textarea rows="1" maxlength="12000" aria-label="Mesaj" placeholder="LocAI’a bir şey sor…"></textarea>
+<div class="tools"><button type="button" id="attach" title="Belge ekle" aria-label="Belge ekle"><i data-lucide="plus"></i></button><input id="file" type="file" accept=".pdf,.docx,.doc,.txt,.md,.csv" multiple hidden><button type="button" id="scope">Belgeler</button><span id="count"></span><button type="button" id="mic" aria-pressed="false"><i data-lucide="audio-lines"></i>Sesli sohbet</button><button id="send" aria-label="Gönder"><i data-lucide="arrow-up"></i></button></div></form>
+<div id="ideas"></div>
+</div>
+<div id="note"><i data-lucide="lock-keyhole"></i> Sohbetler yalnızca bu cihazda saklanır.</div>
+</main>
+<dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
+<label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
+<label>LocAI sürümü<strong>1.1.0</strong></label><label>Model<select id="route">
+<option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
+<option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
+</select></label>
+<p>Otomatik seçimde genel sohbet ve belgeler için Qwen3, kod için Qwen Coder, matematik ve mantık için DeepSeek kullanılır. Model değişirken ilk yanıt gecikebilir.</p>
+<label>Ses<select id="voiceEngine"><option value="piper">Piper · Türkçe DFKI</option><option value="tolga">Microsoft Tolga</option></select></label><label>Bağlam sınırı<strong>4.096 token</strong></label>
+<p>Sohbetler yerel SQLite veritabanında saklanır. Uzun sohbetlerde en eski mesajlar bağlamdan çıkarılır. Yanıtlardaki önemli bilgileri doğrula.</p></dialog>
+<dialog id="mem"><header>Kişisel hafıza<button id="dismiss" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<p>Yalnızca buraya eklediğin notlar tüm sohbetlerde modele iletilir. Sohbet silindiğinde notlar korunur. Şifre veya hassas bilgi ekleme.</p>
+<textarea id="memo" rows="3" maxlength="250" placeholder="Örnek: Kısa açıklamaları tercih ederim." aria-label="Kişisel not"></textarea>
+<div class="actions"><small id="budget"></small><button id="cancelEdit">Vazgeç</button><button id="remember">Not ekle</button></div>
+<small id="warning" role="alert"></small><section id="entries"></section></dialog>
+<dialog id="kb"><header>Bilgi tabanı<button id="kbClose" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<p>Bu sohbette kullanacağın kaynakları seç. Arama, eşleşen metinlerden en çok dört bölümü modele gönderir. Taranmış görseller okunmaz.</p>
+<button id="upload"><i data-lucide="file-up"></i>Belge ekle</button>
+<small>PDF, DOCX, DOC, TXT, MD, CSV · Dosya başına 15 MB</small>
+<p role="status" id="feedback"></p>
+<section id="docs"></section>
+<div class="actions"><button id="resetDocs">Seçimi kaldır</button><button id="ready">Tamam</button></div>
+</dialog>
+<dialog id="computer"><header>Bilgisayar<button id="closeComputer" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<p>Uygulama, oyun ve klasörleri buradan veya yazılı komutla açabilirsin. Sesle başlatma kapalı.</p>
+<section id="groups"></section>
+<h4>SES DÜZEYİ</h4>
+<div class="actions"><input type="range" min="0" max="100" value="40" id="level"><output id="levelText">%40</output><button id="setLevel">Uygula</button></div>
+<h4>DOSYA VE KLASÖRLER</h4>
+<div class="actions"><input id="fileName" placeholder="Adını yaz" maxlength="80"><button id="findFile">Ara</button></div>
+<small>Masaüstü, Belgeler, İndirilenler ve LocAI · En çok 15 sonuç</small>
+<h4>GÜÇ</h4>
+<div class="actions"><button data-action="shutdown">Kapat</button><button data-action="restart">Yeniden başlat</button></div>
+<small>Onaydan sonra 30 saniye içinde iptal edebilirsin.</small></dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script></body></html>
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,77 @@
+# LocAI · v1.1.0
+
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+
+LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
+
+## Run locally
+
+1. Download the numbered ZIP parts, `LocAI-1.1.0.parts.json` and `Join-LocAI.ps1` from the same release into an empty folder. GitHub's source archive contains code only.
+2. Review the script and run `.\Join-LocAI.ps1` in PowerShell from that folder. It checks each part and the joined ZIP against the SHA-256 manifest. Keep approximately 50 GB free for the parts, ZIP and extraction.
+3. Extract to a short, new path. Run **LocAI.cmd** and open [the local UI](http://127.0.0.1:8000/). Use **LocAI-Kapat.cmd** to stop the server. Closing a tab leaves it running.
+
+Reference setup: Windows 11 x64, Ryzen 5 3600, 16 GB RAM, RTX 3060 Ti 8 GB and SSD. The packaged CUDA build requires a compatible NVIDIA driver. Browser microphone permission is required for voice input. Windows Turkish speech is optional for fallback. Other machines may perform differently.
+
+## How it works
+
+| Request | Local component |
+|---|---|
+| General chat or selected documents | Qwen3 8B |
+| Programming, debugging or SQL | Qwen2.5 Coder 7B Instruct |
+| Math, equations or logic | DeepSeek R1 Distill Qwen 7B |
+| Microphone input | whisper.cpp Small or Base |
+| Read aloud | Piper Turkish DFKI or Windows Turkish voice |
+
+**Otomatik** selects a model using text patterns. Selected documents take precedence in automatic mode. Short follow-ups can reuse the previous model. Override the selection in Settings. The model name appears below the answer. Routing is heuristic and can be wrong. Generated code is displayed for review.
+
+All three language models use Q4_K_M quantization. The server loads one model at a time and releases it after 15 idle minutes. Switching adds startup latency. With a 4,096-token window, old turns may leave the prompt but remain in the archive.
+
+- **Sesli sohbet** sends speech after a pause, suspends microphone input during playback, then resumes listening. Press Esc to stop. Select the input device, pause duration, voice and automatic playback in Settings. Background speech and names may be misrecognized.
+- **Kişisel hafıza** manages editable personal notes. SQLite stores notes and chat history locally. This does not train model weights.
+- **Bilgi tabanı** extracts text from PDF, DOCX, DOC, TXT, Markdown and CSV. Select files with **+** and ask a question. SQLite FTS5 retrieves passages and the answer lists their locations. Summaries cover retrieved excerpts. Scanned pages need external OCR.
+- **Bilgisayar** provides approved app shortcuts, filename search, screenshots, volume, system status and power actions. Review Windows prompts carefully. Voice-based app launching is disabled. Third-party applications may access the internet.
+
+## Development
+
+Clone the repository and use Python 3.13, Node.js and npm on Windows. Copy the models and runtime directories from the verified release into the checkout. The developer launcher uses the virtual environment. Dependencies may require internet on first install.
+
+```powershell
+git clone https://github.com/EnesKaleci/LocAI.git
+cd LocAI
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.lock
+npm ci --prefix frontend
+.\.venv\Scripts\python.exe -m unittest tests.test_routing tests.test_storage tests.test_lifecycle
+.\LocAI.cmd
+```
+
+| Path | Responsibility |
+|---|---|
+| backend/ | FastAPI chat, streaming, voice and desktop endpoints |
+| core/routing.py | Turkish intent rules and manual override |
+| core/lifecycle.py | Local llama.cpp process, switching and idle timer |
+| core/model.py | Prompt budget, local generation and streamed output |
+| core/store.py, core/knowledge.py | SQLite turns, notes and document retrieval |
+| frontend/public/ | Local HTML, CSS, JavaScript, icons and audio capture |
+| tools/, tests/ | Packaging, diagnostics, unit and integration tests |
+
+With a fresh test instance running, try the API from a second PowerShell window. The example saves a chat locally.
+
+```powershell
+$base = 'http://127.0.0.1:8000'
+Invoke-RestMethod "$base/models"
+$body = @{ message = 'Python ile listeyi ters cevir'; model = 'auto' } | ConvertTo-Json
+Invoke-RestMethod "$base/chat" -Method Post -ContentType 'application/json' -Body $body
+```
+
+POST /chat and /chat/stream accept model values auto, general, code or reason. Reuse session_id to continue. The streaming endpoint emits newline-delimited JSON. GET /health reports readiness. POST /voice/speak accepts text and engine (piper or tolga) and returns WAV audio. See [contribution guidelines](CONTRIBUTING.md) for testing.
+
+## Project history and limits
+
+M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Mobile access, camera analysis, autonomous agents and encrypted storage are prospective features.
+
+Local endpoints have no authentication. Keep ports 8000 and 8080 on loopback. A new installation stores unencrypted text in memory/locai.sqlite3. Stop the app before backing it up. No personal chats, notes, screenshots, logs or old backups are included. Review generated answers before relying on them.
+
+## Components and terms
+
+The [MIT license](LICENSE) applies to original LocAI code. Bundled assets, models, libraries and runtimes retain their own terms. Review [third-party notices](THIRD_PARTY.md), especially the non-commercial DFKI training data conditions, before redistribution or commercial use.

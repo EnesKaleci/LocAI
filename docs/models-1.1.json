@@ -1,0 +1,32 @@
+[
+  {
+    "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/13fb94bfda8c8cf22497dc57b78f391a9acb426a/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    "name": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+    "hash": "509287f78cb4d4cf6b3843734733b914b2c158e43e22a7f4bf5e963800894d3c",
+    "size": 4683073536
+  },
+  {
+    "url": "https://huggingface.co/bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF/resolve/361004151d4f4f6b446dc5e6d46fbf4422a80d5f/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+    "name": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+    "hash": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b",
+    "size": 4683073504
+  },
+  {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/tr/tr_TR/dfki/medium/MODEL_CARD",
+    "name": "MODEL_CARD",
+    "hash": "321ac55446e2d823feb9c12a5f74485db2aa491ccb18cb9aea69588214f6e19b",
+    "size": 642
+  },
+  {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx",
+    "name": "tr_TR-dfki-medium.onnx",
+    "hash": "2a1eeca0c95bbd0b941544c78f2e70403c12498f6f19a6b61c3f95aa2fed8e25",
+    "size": 63221984
+  },
+  {
+    "url": "https://huggingface.co/rhasspy/piper-voices/resolve/6f75de497640247e030d7607ac2a5fe335b6f8e9/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json",
+    "name": "tr_TR-dfki-medium.onnx.json",
+    "hash": "78a1d043af1f005527a76cccdde27bd628264db66069f179631288cfc7c92094",
+    "size": 6240
+  }
+]
