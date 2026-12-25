@@ -61,7 +61,7 @@ async function speak(text){
  }catch(e){message(e.message)}
 }
 function bubble(text,model){
- const row=document.createElement('article');row.textContent=text
+ const row=document.createElement('article');window.locMath(row,text)
  if(!model)row.className='mine'
  else{
   const tag=document.createElement('small');tag.textContent=model;row.append(tag)

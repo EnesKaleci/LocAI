@@ -1,20 +1,24 @@
 # LocAI
 
-[Türkçe](README.md) · [Release notes](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0)
+[Türkçe](README.md) · [Release notes](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.1)
 
 I built LocAI because I wanted an assistant I could talk to in Turkish even when my internet connection dropped. It runs on a Windows PC and opens in a browser. You can ask about a PDF, talk through a bug in your code or set a reminder without signing up for a service or paying for API calls.
 
-## [Download LocAI for Windows](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.0/LocAI-Kur.exe)
+## [Download LocAI for Windows](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.1/LocAI-Kur.exe)
 
 Open **LocAI-Kur.exe** and click **Kurulumu başlat** to begin. The installer and app are in Turkish. The first download includes the models, so allow some time. If the connection drops, click **Tekrar dene** to resume.
 
 - The download is about **20.42 GB**. Allow **55 GB** of free space while setup unpacks the files.
 - For reference, my PC runs Windows 11 with 16 GB of RAM and an RTX 3060 Ti with 8 GB of VRAM. The package requires an NVIDIA driver compatible with CUDA 13.5.
-- Version 2.3.0 shipped without functional testing. The installer is unsigned and hasn't been tested end to end. Windows may display a warning.
+- If you used the 2.3.0 installer, stop the app with **LocAI Kapat** first. This update reuses your models. The installer is unsigned and hasn't been tested end to end. Windows may display a warning.
 
 Use the **LocAI** desktop shortcut to start the app and **LocAI Kapat** to stop it. Closing the tab leaves the local server running. After 15 idle minutes, it unloads the model to free up memory. Your next message loads it again.
 
 Installing on a computer without internet access? [Prepare the packages on a USB drive](docs/M20.md).
+
+## Math in chat
+
+Use $x^2$ for inline math or $$x^2$$ for display math. Formulas render offline on desktop and phone.
 
 ## A few things to try
 

@@ -99,8 +99,10 @@ function list(){
  icons()
 }
 $('#query').oninput=list
-function markdown(el,s){
+function markdown(el,source){
+ window.locMath(el,source,s=>{
  el.innerHTML=DOMPurify.sanitize(marked.parse(s),{ALLOWED_TAGS:'p br h1 h2 h3 h4 ul ol li strong em del blockquote code pre hr table thead tbody th tr td'.split(' '),ALLOWED_ATTR:[]})
+ })
 }
 function copy(parent,text){
  const btn=add(parent,'button','Kopyala')
@@ -108,7 +110,7 @@ function copy(parent,text){
 }
 function show(m){
  const d=add(article,'div')
- if(m.mine){d.className='mine';d.textContent=m.text;return}
+ if(m.mine){d.className='mine';window.locMath(d,m.text);return}
  add(d,'header').innerHTML='<img width="22" src="logo.svg" alt="">LocAI'
  const content=add(d,'section');markdown(content,m.text)
  if(m.model)add(d,'small',m.model)

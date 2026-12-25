@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="security.css"><link rel="stylesheet" href="center.css"><link rel="stylesheet" href="agents.css"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="developer.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="security.css"><link rel="stylesheet" href="center.css"><link rel="stylesheet" href="agents.css"><link rel="stylesheet" href="research.css"><link rel="stylesheet" href="developer.css"><link rel="stylesheet" href="/math/katex.min.css"><link rel="stylesheet" href="/math/formula.css">
+<script src="/math/katex.min.js"></script><script src="/math/formula.js"></script></head>
 <body>
 <aside>
 <header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
@@ -30,7 +31,7 @@
 <button id="securityOpen"><i data-lucide="shield-check"></i>Güvenlik ve yedekleme</button>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>2.3.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>2.3.1</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -218,7 +219,7 @@
 <div id="securityHistory"></div></details>
 </dialog>
 <dialog id="center" aria-labelledby="ccTitle">
- <div class="ccHead"><div><small>LocAI &nbsp; / &nbsp; 2.3.0</small><h2 id="ccTitle">Kontrol merkezi</h2></div>
+ <div class="ccHead"><div><small>LocAI &nbsp; / &nbsp; 2.3.1</small><h2 id="ccTitle">Kontrol merkezi</h2></div>
  <span id="ccTime"></span><button id="ccClose" aria-label="Kapat"><i data-lucide="x"></i></button></div>
  <div class="ccHero"><i data-lucide="cpu"></i><div><strong id="ccModel">Motor durumu alınıyor…</strong><div id="ccState"></div></div>
  <button id="ccSleep" disabled><i data-lucide="moon"></i>Uyut</button></div>

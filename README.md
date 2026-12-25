@@ -1,22 +1,26 @@
 # LocAI
 
-[English](README.en.md) · [Sürüm notları](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0)
+[English](README.en.md) · [Sürüm notları](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.1)
 
 LocAI’ı kendi bilgisayarımda çalışan, Türkçe konuşabildiğim bir asistan istediğim için geliştirdim. Örneğin bir PDF hakkında soru sormak için dosyayı başka bir yere yüklemem gerekmiyor. Zamanla sesli sohbet, takvim ve kod editörü de eklendi.
 
 Modeller bilgisayarında çalışıyor. Hesap açmana, API anahtarı almana ya da aylık ücret ödemene gerek yok.
 
-## [Windows için LocAI’ı indir](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.0/LocAI-Kur.exe)
+## [Windows için LocAI’ı indir](https://github.com/EnesKaleci/LocAI/releases/download/v2.3.1/LocAI-Kur.exe)
 
 İndirdiğin **LocAI-Kur.exe** dosyasını açıp **Kurulumu başlat** düğmesine bas. İlk kurulumda modeller de indirildiği için bu kısım biraz uzun sürebilir. Bağlantın kesilirse **Tekrar dene** ile devam edebilirsin.
 
 - İlk kurulumda yaklaşık **20,42 GB** veri indirilir. Kurulum sırasında dosyalar açılacağı için diskte 55 GB boş yer bırak.
 - Ben Windows 11, 16 GB RAM ve RTX 3060 Ti (8 GB) kullanıyorum. Bu paket CUDA 13.5 uyumlu NVIDIA sürücüsü gerektiriyor.
-- v2.3.0 için işlev testi yapılmadı. Kurulum dosyası imzasız ve baştan sona denenmedi. Windows uyarı gösterebilir.
+- v2.3.0 kurulum dosyasını kullandıysan önce **LocAI Kapat** kısayoluyla uygulamayı durdur. Yeni kurulum dosyası modelleri tekrar indirmeden formül desteğini ekler. Kurulum dosyası imzasız ve baştan sona denenmedi. Windows uyarı gösterebilir.
 
 Kurulumdan sonra masaüstündeki **LocAI** ile açıp **LocAI Kapat** ile durdurabilirsin. Tarayıcı sekmesini kapattığında uygulama arka planda kalır. Model 15 dakika kullanılmazsa bellekten çıkar, sonraki mesajında tekrar yüklenir.
 
 İnterneti olmayan bir bilgisayara kuracaksan [USB ile kurulum rehberine](docs/M20.md) bak.
+
+## Formüller
+
+Sohbette satır içinde $x^2$ veya ayrı satırda $$x^2$$ yazabilirsin. LocAI formülleri hem bilgisayarda hem telefonda çevrimdışı gösterir.
 
 ## İlk açtığında
 

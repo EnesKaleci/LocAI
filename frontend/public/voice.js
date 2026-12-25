@@ -55,6 +55,7 @@ const voice=(()=>{
  async function speak(btn,content,c){
   stop()
   const node=content.cloneNode(true)
+  node.querySelectorAll('.katex-mathml').forEach(n=>n.remove())
   node.querySelectorAll('pre').forEach(n=>n.replaceWith(' Kod bloğu. '))
   const text=node.textContent.split('Belge kaynakları')[0].trim()
   if(!text){end();return}

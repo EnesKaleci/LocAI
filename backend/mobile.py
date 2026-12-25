@@ -99,6 +99,8 @@ def configure(link,app):
 def phone_app(link,chat_lock):
     app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
     public=ROOT/"frontend/phone"
+    from fastapi.staticfiles import StaticFiles
+    app.mount("/math",StaticFiles(directory=ROOT/"frontend/public/math"),name="math")
 
     @app.middleware("http")
     async def restrict(request,call_next):
