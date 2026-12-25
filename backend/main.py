@@ -11,7 +11,7 @@ from core import settings as cfg
 from core import manager
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.2.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.3.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 store.initialize()
@@ -23,6 +23,8 @@ from backend.automation import router as automation_router
 app.include_router(automation_router)
 from backend.desktop import router as desktop_router
 app.include_router(desktop_router)
+from backend.workspace import router as workspace_router
+app.include_router(workspace_router)
 lock = asyncio.Lock()
 
 

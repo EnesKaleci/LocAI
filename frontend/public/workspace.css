@@ -1,0 +1,18 @@
+#files{width:min(620px,94vw);max-height:90dvh;overflow:auto}
+#files [hidden]{display:none!important}
+#files :is(input,textarea,select){width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin:4px 0}
+#files textarea{min-height:92px;resize:vertical}
+#files select{background:var(--box)}
+#files :is(button,summary){cursor:pointer}
+#files button:disabled{opacity:.5;cursor:default}
+#filesOpen,#fileAdd{color:var(--accent);background:var(--tint);border-radius:10px}
+#fileApply{background:#71e2c4;color:#102821;border-radius:10px}
+#files .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#fileResults,#fileQueue pre{max-height:140px;overflow:auto}
+#fileResults button{font-size:13px;overflow-wrap:anywhere;text-align:left}
+#fileQueue li{padding:6px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+#fileQueue button{display:inline-flex;color:var(--muted);margin-left:6px}
+#fileQueue pre,#fileNote{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
+#fileNote{color:var(--accent);margin-top:10px}
+#files small{color:var(--muted)}
+#files hr{border:0;border-top:1px solid var(--line);margin:12px 0}

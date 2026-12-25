@@ -30,3 +30,9 @@ node test-automation.cjs
 Browser checks require Chrome and Playwright. Use mocks for power and desktop actions. Never run field tests against a production instance. Good first contributions include Turkish routing examples, keyboard navigation, parser fixtures and translations.
 
 Katkıların projenin MIT lisansı kapsamında sunulur. By submitting original code, you agree to license it under the project's MIT license.
+
+## Milestones · Aşamalar
+
+Her aşamada testleri çalıştır, kişisel veri kontrolü yap, iki dilde belgeleri güncelle ve GitHub sürümünü doğrula. Sonraki aşamaya proje sahibinin onayıyla geç.
+
+For each milestone, test the change, check for private data, update both guides and verify the published release. Start the next milestone after owner approval. Test the file dialog with node test-workspace.cjs in frontend. The test mocks operating system approval and write requests.

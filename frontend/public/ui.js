@@ -106,7 +106,7 @@ function show(m){
  const content=add(d,'section');markdown(content,m.text)
  if(m.model)add(d,'small',m.model)
  if(m.note)add(d,'small',m.note)
- if(m.text){const controls=add(d,"div");controls.className="voiceActions";copy(controls,m.text);voice.button(controls,content);content.querySelectorAll('pre').forEach(p=>copy(p,p.textContent))}
+ if(m.text){const controls=add(d,"div");controls.className="voiceActions";copy(controls,m.text);add(controls,'button','Belgeye aktar').onclick=()=>filesPanel.open('write','Yanıt.docx',m.text);voice.button(controls,content);content.querySelectorAll('pre').forEach(p=>copy(p,p.textContent))}
  return content
 }
 function select(chat){
@@ -134,6 +134,7 @@ $('form').onsubmit=async e=>{
  e.preventDefault()
  if(busy){controller.abort();return}if(voice.recording)return;voice.stop()
  const message=box.value.trim();if(!message||message.length>12000)return
+ if(!voice.turn&&filesPanel.command(message)){box.value='';resize();return}
  const task=shortcut(message,!!voice.turn)
  if(task?.blocked){
   box.value='';resize()

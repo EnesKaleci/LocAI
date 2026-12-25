@@ -1,6 +1,6 @@
-# LocAI · v1.2.0
+# LocAI · v1.3.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.3.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,16 @@ cd LocAI
 ~~~
 
 The first launch downloads about 18.26 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Files and tasks · M13
+
+Open **Bilgisayar → Dosyalar ve görevler** to manage the local `workspace` directory. The first approved action creates it. **Belgeye aktar** copies a chat answer into an editable draft. Save plain text to TXT, Markdown or DOCX. Markdown syntax is preserved as text in DOCX.
+
+1. Select **Klasör oluştur**, enter `Ders` and click **Adım ekle**.
+2. Choose **Belge oluştur**, enter `Ders/Notes.docx` and the content, then add the step.
+3. Review the plan and select **Windows onayına gönder**. Declining the native confirmation leaves files unchanged.
+
+Typed Turkish shortcuts prefill the panel. Try `belge oluştur: Ders/Not.txt | Hello` or `dosya kopyala: Ders/Not.txt | Ders/Copy.txt`. Review and approve manually. A plan contains up to five steps and stops on failure without undoing completed steps. Copy limit is 10 MB. Drafts are limited to 32,000 characters. No deletion, overwriting, voice-triggered file actions or paths outside the workspace. Workspace contents are unencrypted and ignored by Git.
 
 ## Vision and task routing
 

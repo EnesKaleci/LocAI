@@ -1,6 +1,6 @@
-# LocAI · v1.2.0
+# LocAI · v1.3.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) · [Sürüm notları](docs/M12.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.3.0) · [Sürüm notları](docs/M13.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,25 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 18,26 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Dosyalar ve görevler · M13
+
+**Bilgisayar → Dosyalar ve görevler** panelinde LocAI kurulumundaki `workspace` klasörünü yönet. İlk onaylanan işlemde klasör oluşturulur. Sohbet yanıtlarının altındaki **Belgeye aktar** düğmesi içeriği düzenlenebilir bir taslağa kopyalar. TXT, Markdown veya DOCX uzantısı seç. DOCX'e metin aktarılır, Markdown biçimlendirmesi dönüştürülmez.
+
+1. Klasör oluştur seçeneğiyle `Ders` yaz ve **Adım ekle** düğmesine bas.
+2. Belge oluştur seçeneğiyle `Ders/Özet.docx` yolunu ve metni gir. Adımı ekle.
+3. Sırayı gözden geçir, **Windows onayına gönder** düğmesine bas. Reddedersen hiçbir dosya yazılmaz.
+
+Yazılı komutlar paneli doldurur. Örnekler
+
+~~~text
+klasör oluştur: Ders
+belge oluştur: Ders/Not.txt | Bugün çalışılacak konular
+dosya kopyala: Ders/Not.txt | Ders/Yedek.txt
+dosya taşı: Ders/Yedek.txt | Ders/Arşiv.txt
+~~~
+
+En fazla beş adım çalışır. Hata olursa önceki adımlar kalır. Kopyalama sınırı 10 MB, belge sınırı 32.000 karakterdir. Klasör dışına çıkma, dosya silme, mevcut dosyayı ezme ve sesle dosya işlemi desteklenmez. Çalışma klasöründeki dosyalar şifrelenmez ve Git'e eklenmez. Dosya adlarını görüntülerken de yalnızca güvendiğin bilgisayarı kullan.
 
 ## Görsel ve görev yönetimi
 
