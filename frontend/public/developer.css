@@ -1,0 +1,21 @@
+#devOpen{justify-content:flex-start;padding:9px 13px}
+#devOpen svg,#devPanel small,#devStatus{color:var(--accent)}
+#devPanel{width:min(1100px,97vw);max-height:94dvh;background:var(--bg);overflow:auto}
+#devPanel .ccHead,.devRow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#devTitle{margin:3px 0}
+#devFolder{margin-left:auto}
+.devRow{margin:10px 0}
+#devPanel input:not([type=checkbox]),#devPanel select,#devEditor{min-width:0;flex:1;background:var(--box);padding:10px;border:1px solid var(--line);border-radius:10px}
+#devPanel button{font-size:13px}
+#devPanel button[hidden]{display:none}
+#devPanel .devRow button,#devCreate{color:var(--accent);background:var(--tint)}
+#devPanel #devApply,#devPanel #devAsk{background:var(--accent);color:var(--bg)}
+#devStatus{font-size:13px;margin:12px 0;overflow-wrap:anywhere}
+.devGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);gap:16px}
+#devList{max-height:43vh;overflow:auto}
+#devList>div{display:flex;align-items:center}
+#devList button{text-align:left;overflow-wrap:anywhere;font-weight:500}
+#devEditor,#devResult{width:100%;font:14px/1.55 Consolas,monospace;tab-size:4;white-space:pre;overflow:auto}
+#devEditor{height:33vh;resize:vertical}
+#devResult:not(:empty){max-height:40vh;background:var(--box);padding:14px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
+@media(max-width:760px){.devGrid{grid-template-columns:1fr}#devList{max-height:19vh}#devPanel .devRow input{flex-basis:100%}}

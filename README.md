@@ -1,6 +1,6 @@
-# LocAI · v2.2.0
+# LocAI · v2.3.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.2.0) · [Sürüm notları](docs/M22.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0) · [Sürüm notları](docs/M23.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,17 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Yazılım asistanı · M23
+
+Sol menüden **Yazılım asistanı** ekranını aç. **Klasörü aç** ile yerel workspace dizinine ulaş. Projenin bir kopyasını buraya yerleştir veya **Yeni klasör** ile başla. Proje alanına örneğin Projem yaz ve **Tara** seçeneğini kullan.
+
+1. Kutuları işaretleyerek en fazla beş kaynak dosyasını bağlama ekle. Dosya adına tıklayarak düzenleyiciyi aç. Yeni dosya için Projem/app.py gibi bir yol yaz ve **Aç / Yeni** düğmesini kullan.
+2. Proje analizi, hata incelemesi, kod düzenleme, README veya teknik belge üretimi seç. Qwen Coder yalnızca kayıtlı içeriği görür. **Taslağa aktar** öneriyi düzenleyiciye getirir.
+3. **Farkı göster** ile değişikliği incele. Önizleme beş dakika ve tek kullanım için geçerlidir. Windows onayıyla yalnızca belirtilen dosya değişir. Sürüm geçmişinden eski bir durumu seçip geri almayı da önizleyebilirsin. Dosya oluşturmayı geri almak dosyayı kaldırır.
+4. **Git geçmişi** seçilen depodaki son 15 commit'i gösterir. Varsayılan dizine kurulmuş Git for Windows gerekir. Bu bağlantı salt okunurdur. Kod çalıştırılmaz ve uzak sunucuya gönderilmez.
+
+[Çalışma alanı sınırları ve veri saklama](docs/M23.md) · İşlev testi yapılmadan yayımlandı.
 
 ## Belge araştırması · M22
 

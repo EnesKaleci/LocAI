@@ -1,6 +1,6 @@
-# LocAI · v2.2.0
+# LocAI · v2.3.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.2.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.3.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,17 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Coding assistant · M23
+
+Open **Yazılım asistanı** from the sidebar. Use **Klasörü aç** to find the local workspace. Place a project copy there or use **Yeni klasör** to create a folder. Enter a relative folder name such as MyProject and click **Tara**.
+
+1. Check up to five source files for context. Click a filename to edit it. To start a new file, enter a path such as MyProject/app.py and select **Aç / Yeni**.
+2. Choose project analysis, debugging advice, code editing, README or technical documentation. Qwen Coder sees saved content only. **Taslağa aktar** transfers a proposal to the editor.
+3. Review **Farkı göster** before saving. The preview is single-use and expires after five minutes. Windows confirmation applies the change to one file. Select an earlier version to preview a restore. Undoing creation removes the file.
+4. **Git geçmişi** reads the last 15 commits of the selected local repository using Git for Windows in its default location. Integration is read-only. The assistant does not execute project code or push it to a remote.
+
+[Workspace limits and retention](docs/M23.md) · Released without functional testing.
 
 ## Document research · M22
 

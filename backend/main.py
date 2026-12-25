@@ -12,7 +12,7 @@ from core import settings as cfg
 from core import manager, recall
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="2.2.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="2.3.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 from backend import data_tools
@@ -39,6 +39,8 @@ from backend import agents
 agents.install(app, lock)
 from backend import research
 research.install(app, lock)
+from backend import developer
+developer.install(app, lock)
 from backend import security
 security.initialize()
 app.include_router(security.router)

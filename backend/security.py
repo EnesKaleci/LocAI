@@ -56,7 +56,7 @@ def module(path):
         return None
     if path=="/documents" or path.startswith("/data/table/"):
         return "imports"
-    return {"automation":"computer","workspace":"files","voice":"voice",
+    return {"automation":"computer","workspace":"files","developer":"files","voice":"voice",
             "vision":"vision","studio":"studio","mobile":"phone"}.get(path.split("/")[1])
 
 

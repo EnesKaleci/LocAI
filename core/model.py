@@ -12,7 +12,7 @@ async def events(history, question, stream=True, documents=(), key='general', in
     else:
         system = cfg.SYSTEM + ("\n"+instruction if instruction else "")
     limit = {"reason":1536, "code":1024}.get(key,cfg.OUTPUT)
-    if key == "code":
+    if key == "code" and not private:
         system += " Kod örneklerini Markdown kod bloğunda ver. Açıklamaları Türkçe yaz."
     history = [dict(role=m["role"],content=m["content"]) for m in history]
     sources = [] if mobile else knowledge.retrieve(question, documents)
