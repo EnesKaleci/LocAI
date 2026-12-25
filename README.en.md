@@ -1,6 +1,6 @@
-# LocAI · v1.6.0
+# LocAI · v1.7.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.7.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,20 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Phone access · M17
+
+Keep LocAI running on the computer. Use a phone browser on the same trusted private subnet. Ethernet and Wi-Fi can coexist. No internet connection, external account, paid API or phone app is required after installation.
+
+1. On the desktop, open **Telefon**, select your home network IPv4 address and click **Eşleştirmeyi başlat**. Avoid guest networks, VPNs and virtual adapters.
+2. Open the displayed HTTPS URL on the phone. Windows creates a temporary self-signed certificate for each session. Compare its SHA-256 fingerprint in the browser with the desktop display. If unavailable or different, do not connect. Never disable browser security controls.
+3. Enter the single-use eight-digit code within three minutes. Five failed attempts end pairing.
+4. Type or press **Konuş** then **Durdur** to dictate up to 28 seconds. Review the transcript before sending. Use **Sesli oku** to hear replies. Some browsers block local certificates, microphone access or autoplay.
+5. Choose **Bağlantıyı kes** to disconnect. Closing the desktop panel alone does not end the session. One phone can connect for an hour. Refreshing the phone page may require pairing again.
+
+Mobile context lasts for up to eight turns in RAM. The phone has no routes for personal notes, projects, desktop history, files, camera, screen or desktop control. Revoking access cannot erase text already shown on the phone.
+
+Disabled by default. Allow only the trusted private network if Windows Firewall prompts. TCP 8443 is for the selected local address and subnet only. Never forward ports or expose 8000 or 8080. Network client isolation may prevent pairing. Published without functional testing.
 
 ## Image studio · M16
 
@@ -126,7 +140,7 @@ POST /chat and /chat/stream accept model values auto, general, code or reason. R
 
 ## Project history and limits
 
-M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Mobile access, autonomous agents and encrypted storage are prospective features.
+M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Autonomous agents and encrypted storage are prospective features.
 
 Local endpoints have no authentication. Keep ports 8000 and 8080 on loopback. A new installation stores unencrypted text in memory/locai.sqlite3. Stop the app before backing it up. No personal chats, notes, screenshots, logs or old backups are included. Review generated answers before relying on them.
 

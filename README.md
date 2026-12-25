@@ -1,6 +1,6 @@
-# LocAI · v1.6.0
+# LocAI · v1.7.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) · [Sürüm notları](docs/M16.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.7.0) · [Sürüm notları](docs/M17.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,20 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Telefon bağlantısı · M17
+
+Bilgisayar LocAI'ı ve modelleri çalıştırır. Telefon yalnızca tarayıcı kullanır. İnternet, mobil uygulama, harici hesap veya ücretli API gerekmez. Bilgisayar açık kalmalı. Aynı özel ağdaki kablolu bilgisayar ve Wi-Fi telefon birbirine erişebilmelidir.
+
+1. Bilgisayarda **Telefon → Eşleştirmeyi başlat** yolunu izle. Güvendiğin ev ağının IPv4 adresini seç. VPN, misafir ağı ve sanal adaptörleri kullanma.
+2. Telefonda gösterilen HTTPS adresini aç. Her oturumda Windows üzerinde geçici bir sertifika oluşturulur. Tarayıcıda sertifikanın SHA-256 parmak izini bilgisayardakiyle karşılaştır. Doğrulayamıyorsan veya değerler farklıysa bağlanma. Güvenlik kontrollerini devre dışı bırakma.
+3. Sekiz haneli kodu telefonda üç dakika içinde gir. Kod tek kullanımlıktır. Beş başarısız denemeden sonra yeniden eşleştirme gerekir.
+4. Mesaj yaz veya **Konuş → Durdur** ile en fazla 28 saniye kaydet. Metni kontrol edip gönder. **Sesli oku** ile yanıtı dinle. Bazı tarayıcılar yerel sertifikayla bağlantıyı, mikrofonu veya otomatik oynatmayı engelleyebilir.
+5. İşin bitince **Bağlantıyı kes** düğmesini kullan. Masaüstü panelini kapatmak oturumu bitirmez. Bir telefon en fazla bir saat bağlı kalır. Telefon sayfası yenilendiğinde yeniden eşleştirmen gerekebilir.
+
+Telefon sohbeti geçicidir. Sunucu son sekiz turu bellekte tutar. Telefon API'si kişisel notlar, proje hafızası, sohbet arşivi, kamera, ekran, dosyalar veya masaüstü komutlarına erişim sunmaz. Daha önce telefona gösterilen metin, bilgisayardan erişimi kesince telefon ekranından uzaktan silinmez.
+
+Bağlantı kapalı başlar. Windows güvenlik duvarı izin isterse yalnızca güvendiğin özel ağ için izin ver. TCP 8443 yalnızca seçtiğin yerel adres ve alt ağ içindir. 8000 ve 8080'i paylaşma, internete port yönlendirme yapma. Cihaz yalıtımı olan ağlarda bağlantı kurulamayabilir. Bu sürüm test edilmeden yayımlandı.
 
 ## Görsel stüdyo · M16
 
@@ -110,4 +124,4 @@ M0–M3 donanım ölçümü, model kurulumu ve çevrimdışı denemeleri kapsad�
 
 Yerel API kimlik doğrulaması kullanmaz. 8000 ve 8080 portlarını ağ veya internete açma. Yeni kurulumun `memory/locai.sqlite3` dosyası şifresizdir. Yedek almadan önce uygulamayı durdur. Sohbet, belge metni, kişisel not, ekran görüntüsü, günlük ve eski yedekler dağıtıma dahil edilmez. Yanıtları ve kodu kullanmadan önce denetle.
 
-Mobil erişim, otonom ajanlar ve veritabanı şifrelemesi gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).
+Otonom ajanlar ve veritabanı şifrelemesi gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).

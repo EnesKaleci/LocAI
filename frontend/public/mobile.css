@@ -1,0 +1,12 @@
+#mobileOpen{color:var(--muted);font-size:13px;gap:6px}
+#mobileOpen.linked{color:var(--accent);background:var(--tint);border-radius:16px}
+#mobilePanel{max-height:88dvh;overflow:auto;width:min(480px,94vw)}
+#mobilePanel [hidden]{display:none!important}
+#mobilePanel code{display:block;background:var(--side);padding:10px;border-radius:10px;overflow-wrap:anywhere;user-select:all}
+#mobileCode{display:block;text-align:center;letter-spacing:.14em;color:var(--accent);font-size:30px;margin:12px auto}
+#mobileStart,#mobileStop{margin:12px 0;width:100%;justify-content:center;background:var(--tint);color:var(--accent);border-radius:10px}
+#mobileStop{background:#50282b;color:#ffe0df}
+#mobilePanel summary{cursor:pointer;margin-top:12px}
+#mobileInfo{color:var(--accent);font-size:13px}
+#mobileAddress{max-width:70%}
+@media(max-width:800px){#mobileOpen span{display:none}#mobileOpen{padding:6px}}

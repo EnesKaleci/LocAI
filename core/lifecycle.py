@@ -107,6 +107,8 @@ async def lifespan(app):
     try:
         yield
     finally:
+        from backend import mobile
+        await mobile.shutdown()
         task.cancel()
         await asyncio.gather(task,return_exceptions=True)
         unload()

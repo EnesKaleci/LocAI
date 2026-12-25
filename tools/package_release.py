@@ -44,7 +44,7 @@ for f in ("LICENSE","THIRD_PARTY.md","CONTRIBUTING.md","SECURITY.md","control.py
     add(f)
 for f in (ROOT/"frontend").glob("*.cjs"):
     add(str(f),"frontend/"+f.name)
-for directory in ("backend","core","frontend/public","docs","tests","tools"):
+for directory in ("backend","core","frontend/public","frontend/phone","docs","tests","tools"):
     tree(directory)
 for directory in ("runtime/b13700","runtime/sd-0a45f1e","runtime/whisper/Release","frontend/node_modules"):
     base(directory,directory)

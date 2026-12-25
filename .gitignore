@@ -25,3 +25,5 @@ __pycache__/
 .locai-setup/
 /workspace/
 *.safetensors
+*.pfx
+*.crt

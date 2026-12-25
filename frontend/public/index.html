@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="mobile.css"></head>
 <body>
 <aside>
 <header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
@@ -10,7 +10,7 @@
 </aside>
 <div id="shade"></div>
 <main>
-<div class="bar"><button id="expand" aria-label="Paneli aç"><i data-lucide="panel-left"></i></button><button id="model"><b id="modeName">Otomatik</b><i data-lucide="chevron-down"></i></button><button id="memoryBadge" hidden></button><div id="status">Bağlanıyor</div><button id="theme" aria-label="Temayı değiştir"><i data-lucide="sun"></i></button></div>
+<div class="bar"><button id="expand" aria-label="Paneli aç"><i data-lucide="panel-left"></i></button><button id="model"><b id="modeName">Otomatik</b><i data-lucide="chevron-down"></i></button><button id="memoryBadge" hidden></button><div id="status">Bağlanıyor</div><button id="mobileOpen" title="Telefon bağla" aria-label="Telefon bağla"><i data-lucide="smartphone"></i><span>Telefon</span></button><button id="theme" aria-label="Temayı değiştir"><i data-lucide="sun"></i></button></div>
 <div id="feed"><section id="welcome">
 <canvas aria-hidden="true"></canvas>
 <h1>Merhaba<em>!</em></h1>
@@ -26,7 +26,7 @@
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.6.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.7.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -167,7 +167,29 @@
 </section></div>
 <small>Stable Diffusion 1.5 · Yerel Vulkan · CreativeML Open RAIL-M kullanım koşulları geçerlidir.</small>
 </dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script></body></html>
+<dialog id="mobilePanel" aria-label="Telefon bağla">
+<header>Telefon bağla<button id="mobileClose" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<p>Telefon ve bilgisayar aynı güvenilir özel ağda olmalı. İnternet gerekmez. Yalnızca geçici sohbet ve ses açılır.</p>
+<div id="mobileSetup">
+<label>Yerel ağ<select id="mobileAddress"></select></label>
+<button id="mobileStart">Eşleştirmeyi başlat</button>
+</div>
+<div id="mobileLive" hidden>
+<p id="mobilePeer"></p>
+<code id="mobileUrl"></code>
+<strong id="mobileCode"></strong>
+<small id="mobileTime"></small>
+<p>Sertifika SHA-256 parmak izi</p><code id="mobileHash"></code>
+<p>Sertifikayı telefonda doğrulamadan kodu girme. Parmak izi eşleşmiyorsa veya görüntülenemiyorsa bağlanma.</p>
+<button id="mobileStop">Bağlantıyı kes</button>
+</div>
+<div id="mobileInfo" role="status"></div>
+<details><summary>Bağlantı yardımı</summary>
+<p>Ev ağının IPv4 adresini seç. VPN ve sanal ağları kullanma. Windows izin isterse yalnızca özel ağı seç. Modemde port yönlendirme yapma.</p>
+<p>Telefonda HTTPS adresini aç. Her açılışta yeni, yerel imzalı sertifika oluşturulur. Bazı tarayıcılar güvenilmeyen sertifikalarda mikrofonu veya bağlantıyı engeller.</p>
+<p>Tek kullanımlık kod 3 dakika geçerlidir. 5 hatalı denemede erişim kapanır. Paneli kapatmak bağlantıyı kesmez. Oturum 1 saat sonra veya LocAI kapatıldığında sonlanır.</p>
+</details></dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script><script src="mobile.js"></script></body></html>
 
 
 

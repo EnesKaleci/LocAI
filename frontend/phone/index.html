@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101617">
+<title>LocAI · Telefon</title>
+<link rel="stylesheet" href="/phone.css">
+</head>
+<body>
+<header><strong>Loc<span>AI</span></strong><small id="badge">Yerel bağlantı</small><button id="leave" hidden>Bağlantıyı kes</button></header>
+<main>
+<section id="pair">
+<div class="mark">L<span>•</span></div>
+<h1>Bilgisayarına bağlan</h1>
+<p>LocAI’ın Telefon panelindeki sertifika parmak izini tarayıcından doğrula. Eşleşiyorsa tek kullanımlık kodunu gir.</p>
+<form id="pairForm">
+<label for="pin">Eşleştirme kodu</label>
+<input id="pin" type="text" autocomplete="off" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" placeholder="00000000" required>
+<button class="primary">Bağlan</button>
+</form>
+<p>Geçici sohbet · Yenilemek telefon oturum anahtarını siler. Yeniden bağlanmak için bilgisayarda eski bağlantıyı kes.</p>
+</section>
+<section id="room" hidden>
+<div class="options"><label><input id="auto" type="checkbox"> Sesli yanıt</label><button id="clear">Sohbeti temizle</button></div>
+<div id="feed" aria-live="polite"></div>
+<audio id="player" controls hidden></audio>
+<form id="sendForm">
+<textarea id="question" rows="2" maxlength="3000" placeholder="LocAI’a bir şey sor…" aria-label="Mesaj"></textarea>
+<div class="options"><button type="button" id="mic">Konuş</button><button id="send" class="primary">Gönder ↑</button></div>
+</form>
+</section>
+</main>
+<div id="status" role="status"></div>
+<script src="/phone.js"></script>
+</body></html>
