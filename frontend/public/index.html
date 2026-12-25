@@ -29,7 +29,7 @@
 <button id="securityOpen"><i data-lucide="shield-check"></i>Güvenlik ve yedekleme</button>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>2.0.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>2.1.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -39,7 +39,11 @@
 <dialog id="mem"><header>Kişisel hafıza<button id="dismiss" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <p>Projeler arasında geçiş yeni sohbet açar. Kişisel notlar tüm projelerde geçerlidir. Parola veya hassas bilgi kaydetme.</p>
 <label>Geçmişten hatırla<input type="checkbox" id="recallEnabled"></label>
-<small>Bu sekmede aynı projedeki diğer sohbetlerden en fazla iki eski mesajını kullanır.</small>
+<small>Aynı projedeki diğer sohbetlerden iki ilgili soru ve yanıtın kısa bölümlerini kullanır.</small>
+<details id="styleBox"><summary>Kişisel yanıt ayarları</summary>
+<p id="styleProject"></p><input id="styleTone" maxlength="160" placeholder="Örneğin, sade Türkçe kullan" aria-label="Yanıt tercihi">
+<label>Mesajlarımdan biçim tercihimi öğren<input type="checkbox" id="styleLearn"></label>
+<button id="styleSave">Tercihleri kaydet</button><small id="styleStatus" role="status"></small></details>
 <label>Proje<select id="projectChoice"><option value="">Genel</option></select></label>
 <button id="applyProject">Seçili alanda sohbet et</button>
 <details><summary>Proje oluştur veya düzenle</summary>
@@ -130,10 +134,15 @@
 </div></section>
 <section id="agenda" hidden>
 <div class="drow"><input id="taskName" maxlength="180" placeholder="Görev adı" aria-label="Görev adı"><input id="taskDue" type="datetime-local" aria-label="Görev zamanı"></div>
-<div class="drow"><button id="saveTask">Görev ekle</button><button id="cancelTask" hidden>Vazgeç</button></div>
+<div class="drow m21">
+<select id="repeatDays" aria-label="Tekrar"><option value="0">Tek sefer</option><option value="1">Her gün</option><option value="7">Her hafta</option><option value="14">İki haftada bir</option></select>
+<select id="priority21" aria-label="Öncelik"><option value="0">Normal</option><option value="1">Önemli</option><option value="2">Acil</option></select>
+<select id="advance21" aria-label="Hatırlatma"><option value="0">Zamanında</option><option value="10">10 dk önce</option><option value="30">30 dk önce</option><option value="60">1 saat önce</option></select></div>
+<div class="drow"><button id="saveTask">Görev ekle</button><button id="notify21">Masaüstü uyarılarını aç</button><button id="cancelTask" hidden>Vazgeç</button></div>
 <small>Hatırlatmalar LocAI sekmesi açıkken görünür. Saatler cihazın yerel saatidir.</small>
 <div class="drow"><button id="backMonth" aria-label="Önceki ay">‹</button><strong id="monthTitle"></strong><button id="nextMonth" aria-label="Sonraki ay">›</button><button id="allDays">Tümü</button></div>
-<div id="calendarGrid"></div><div id="taskList"></div>
+<div id="calendarGrid"></div><details id="today21"><summary>Bugünün planı</summary><div id="plan21"></div></details>
+<div id="taskList"></div>
 </section><p id="dataError" role="alert"></p>
 </dialog>
 <dialog id="studio" aria-labelledby="studioTitle">
@@ -208,7 +217,7 @@
 <div id="securityHistory"></div></details>
 </dialog>
 <dialog id="center" aria-labelledby="ccTitle">
- <div class="ccHead"><div><small>LocAI &nbsp; / &nbsp; 2.0.0</small><h2 id="ccTitle">Kontrol merkezi</h2></div>
+ <div class="ccHead"><div><small>LocAI &nbsp; / &nbsp; 2.1.0</small><h2 id="ccTitle">Kontrol merkezi</h2></div>
  <span id="ccTime"></span><button id="ccClose" aria-label="Kapat"><i data-lucide="x"></i></button></div>
  <div class="ccHero"><i data-lucide="cpu"></i><div><strong id="ccModel">Motor durumu alınıyor…</strong><div id="ccState"></div></div>
  <button id="ccSleep" disabled><i data-lucide="moon"></i>Uyut</button></div>
@@ -228,10 +237,10 @@
  <select id="agMode" aria-label="Uzman seçimi"><option value="auto">Otomatik uzman</option><option value="code">Kodlama</option><option value="analysis">Veri analizi</option></select>
  <label>Bekleme (dk) <input id="agDelay" type="number" value="0" min="0" max="1440" required></label>
  <button id="agRun">Sıraya ekle</button></div>
- <p>Yalnızca metin üretir. Paneli kapatabilirsin. LocAI kapanınca görevler ve sonuçlar silinir.</p>
+ <p>Yalnızca metin üretir. Paneli kapatabilirsin. Görevler ve sonuçlar yerel hafızada saklanır. Yarım kalan işler açılışta devam eder.</p>
  <div role="alert" id="agError"></div><div id="agJobs"></div>
 </dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script><script src="mobile.js"></script><script src="security.js"></script><script src="center.js"></script><script src="agents.js"></script></body></html>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script><script src="mobile.js"></script><script src="security.js"></script><script src="center.js"></script><script src="agents.js"></script><script src="personal.js"></script></body></html>
 
 
 

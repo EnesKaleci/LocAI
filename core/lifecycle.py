@@ -106,10 +106,12 @@ async def lifespan(app):
     from backend import security
     backup = asyncio.create_task(security.schedule())
     task = asyncio.create_task(monitor())
+    app.state.resume_jobs()
     try:
         yield
     finally:
         from backend import mobile
+        await app.state.pause_jobs()
         await mobile.shutdown()
         task.cancel()
         backup.cancel()

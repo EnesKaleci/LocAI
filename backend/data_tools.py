@@ -24,6 +24,10 @@ def initialize():
         db.execute("""CREATE TABLE IF NOT EXISTS agenda(
             id INTEGER PRIMARY KEY AUTOINCREMENT, title TEXT NOT NULL,
             due TEXT NOT NULL, done INTEGER NOT NULL DEFAULT 0)""")
+        columns = {r[1] for r in db.execute("PRAGMA table_info(agenda)")}
+        for name in ("repeat_days", "priority", "advance"):
+            if name not in columns:
+                db.execute(f"ALTER TABLE agenda ADD COLUMN {name} INTEGER NOT NULL DEFAULT 0")
 
 
 def xml(z, name):
@@ -143,6 +147,9 @@ class Task(BaseModel):
     title:str=Field(min_length=1,max_length=180)
     due:datetime
     done:bool=False
+    priority:int=Field(default=0,ge=0,le=2)
+    advance:int=Field(default=0,ge=0,le=1440)
+    repeat_days:int=Field(default=0,ge=0,le=365)
 
 
 @router.get("/tasks")
@@ -155,8 +162,8 @@ def tasks():
 def create(request:Request,item:Task):
     origin(request)
     with store.connection() as db:
-        key=db.execute("INSERT INTO agenda(title,due,done) VALUES(?,?,?)",
-                       (item.title,item.due.isoformat(),item.done)).lastrowid
+        key=db.execute("INSERT INTO agenda(title,due,done,priority,advance,repeat_days) VALUES(?,?,?,?,?,?)",
+                       (item.title,item.due.isoformat(),item.done,item.priority,item.advance,item.repeat_days)).lastrowid
         return {"id":key}
 
 
@@ -164,8 +171,20 @@ def create(request:Request,item:Task):
 def update(request:Request,key:int,item:Task):
     origin(request)
     with store.connection() as db:
-        if not db.execute("UPDATE agenda SET title=?,due=?,done=? WHERE id=?",
-                          (item.title,item.due.isoformat(),item.done,key)).rowcount:
+        previous=db.execute("SELECT done,due FROM agenda WHERE id=?", (key,)).fetchone()
+        if previous and item.done and item.repeat_days and not previous["done"]:
+            from datetime import timedelta
+            if previous["due"] != item.due.isoformat():
+                raise HTTPException(409,"Takvimi yenile.")
+            now=datetime.now(item.due.tzinfo)
+            count=max(1,(now-item.due).days//item.repeat_days+1)
+            try:
+                item.due += timedelta(days=count*item.repeat_days)
+            except OverflowError:
+                raise HTTPException(422,"Tarih aralık dışında.")
+            item.done=False
+        if not db.execute("UPDATE agenda SET title=?,due=?,done=?,priority=?,advance=?,repeat_days=? WHERE id=?",
+                          (item.title,item.due.isoformat(),item.done,item.priority,item.advance,item.repeat_days,key)).rowcount:
             raise HTTPException(404,"Görev bulunamadı.")
     return {"id":key}
 

@@ -104,13 +104,61 @@
  }
  const dateKey=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
  const title=el('taskName'),due=el('taskDue'),notice=el('dueNotice')
+ const repeats=el('repeatDays'),priority=el('priority21'),advance=el('advance21')
  function clearTask(){
+  repeats.value=priority.value=advance.value='0'
   editId=null;title.value='';due.value='';el('saveTask').textContent='Görev ekle';el('cancelTask').hidden=true
  }
- function reminders(){
-  const count=tasks.filter(t=>!t.done&&Date.parse(t.due)<=Date.now()).length
-  notice.hidden=!count;notice.textContent=count+' görevin zamanı geldi · Takvimi aç'
+ const notify=el('notify21'),sent=new Set()
+ let enabled=false
+ try{enabled=localStorage.getItem('locai.notify21')==='yes'}catch{}
+ function updateNotify(){
+  notify.hidden=!('Notification' in window)
+  notify.textContent=enabled?'Masaüstü uyarılarını kapat':'Masaüstü uyarılarını aç'
  }
+ updateNotify()
+ notify.onclick=async()=>{
+  try{
+   if(enabled)enabled=false
+   else if(await Notification.requestPermission()==='granted')enabled=true
+   else error.textContent='Tarayıcı bildirim izni vermedi. Uygulama içi hatırlatmalar açık.'
+   localStorage.setItem('locai.notify21',enabled?'yes':'no')
+  }catch{error.textContent='Bildirimler bu tarayıcıda kullanılamıyor.'}
+  updateNotify();reminders()
+ }
+ function reminders(){
+  const now=Date.now()
+  const alerts=tasks.filter(t=>!t.done&&Date.parse(t.due)-t.advance*60000<=now)
+  if(enabled&&'Notification' in window&&Notification.permission==='granted'){
+   const keys=alerts.map(t=>t.id+'-'+t.due)
+   if(keys.some(key=>!sent.has(key))){
+    try{
+     const n=new Notification('LocAI · Takvim',{body:alerts.length+' görev hatırlatması. Takvimi aç.',tag:'locai-agenda'})
+     n.onclick=()=>{window.focus();notice.click();n.close()}
+    }catch{enabled=false;updateNotify()}
+    keys.forEach(key=>sent.add(key))
+   }
+  }
+  notice.hidden=!alerts.length
+  notice.textContent=alerts.length+' görev hatırlatması · Takvimi aç'
+  if(el('today21').open) planToday()
+ }
+ function planToday(){
+  const now=new Date(),end=new Date(now),out=el('plan21')
+  end.setHours(24,0,0,0)
+  out.replaceChildren()
+  const upcoming=tasks.filter(t=>!t.done&&Date.parse(t.due)<end.getTime())
+  const rank=t=>t.priority*2+(Date.parse(t.due)<now.getTime()?3:0)
+  upcoming.sort((a,b)=>rank(b)-rank(a)||Date.parse(a.due)-Date.parse(b.due))
+  if(!upcoming.length)add(out,'p','Bugün için açık görev yok.')
+  upcoming.forEach((t,i)=>{
+   const dueAt=new Date(t.due)
+   const time=dueAt<now?'Gecikmiş':dueAt.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})
+   const button=add(out,'button',(i+1)+'. '+t.title+' · '+time+' · '+['Normal','Önemli','Acil'][t.priority])
+   button.onclick=()=>{month=new Date(t.due);month.setDate(1);selectedDay=dateKey(dueAt);calendar()}
+  })
+ }
+ el('today21').ontoggle=planToday
  function calendar(){
   const grid=el('calendarGrid'),list=el('taskList')
   grid.replaceChildren();list.replaceChildren()
@@ -128,10 +176,10 @@
   for(const t of tasks.filter(t=>!selectedDay||dateKey(new Date(t.due))===selectedDay)){
    const row=add(list,'div');row.className='drow'
    const toggle=add(row,'input');toggle.type='checkbox';toggle.checked=!!t.done;toggle.ariaLabel='Tamamlandı'
-   toggle.onchange=()=>change('PUT',t.id,{title:t.title,due:t.due,done:toggle.checked})
-   const b=add(row,'button',t.title+' · '+new Date(t.due).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}))
+   toggle.onchange=()=>change('PUT',t.id,{title:t.title,due:t.due,done:toggle.checked,priority:t.priority,advance:t.advance,repeat_days:t.repeat_days})
+   const b=add(row,'button',t.title+(t.repeat_days?' ↻ '+t.repeat_days+' gün':'')+(t.priority?' · '+['','Önemli','Acil'][t.priority]:'')+' · '+new Date(t.due).toLocaleString('tr-TR',{dateStyle:'short',timeStyle:'short'}))
    if(t.done)b.style.textDecoration='line-through'
-   b.onclick=()=>{editId=t.id;title.value=t.title;due.value=t.due.slice(0,16);el('saveTask').textContent='Güncelle';el('cancelTask').hidden=false;title.focus()}
+   b.onclick=()=>{editId=t.id;repeats.value=t.repeat_days;priority.value=t.priority;advance.value=t.advance;title.value=t.title;due.value=t.due.slice(0,16);el('saveTask').textContent='Güncelle';el('cancelTask').hidden=false;title.focus()}
    add(row,'button','Sil').onclick=()=>{if(confirm('Görev silinsin mi?'))change('DELETE',t.id)}
   }
   if(!list.childElementCount)add(list,'p','Görev yok.')
@@ -153,14 +201,14 @@
  }
  el('saveTask').onclick=()=>{
   if(!title.value.trim()||!due.value){error.textContent='Görev adı, tarih ve saat gir.';return}
-  change(editId?'PUT':'POST',editId,{title:title.value.trim(),due:due.value,done:!!tasks.find(t=>t.id===editId)?.done})
+  change(editId?'PUT':'POST',editId,{title:title.value.trim(),due:due.value,repeat_days:+repeats.value,advance:+advance.value,priority:+priority.value,done:!!tasks.find(t=>t.id===editId)?.done})
  }
  el('cancelTask').onclick=clearTask
  el('allDays').onclick=()=>{selectedDay='';calendar()}
  for(const [id,delta] of [['backMonth',-1],['nextMonth',1]])el(id).onclick=()=>{
   month.setMonth(month.getMonth()+delta);selectedDay='';calendar()
  }
- notice.onclick=()=>{selectedDay='';if(panel.open)tab(true);else open(true)}
+ notice.onclick=()=>{selectedDay='';el('today21').open=true;if(panel.open)tab(true);else open(true)}
  loadTasks();setInterval(reminders,15000)
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadTasks()})
 })()

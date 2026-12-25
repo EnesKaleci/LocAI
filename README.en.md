@@ -1,6 +1,6 @@
-# LocAI · v2.0.0
+# LocAI · v2.1.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.0.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v2.1.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -16,11 +16,18 @@ cd LocAI
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
 
+## Personal assistant · M21
+
+- **Ajanlar ve görevler** saves jobs, completed steps and results in encrypted local storage. Pending jobs resume on startup, repeating an interrupted step. Cancel an active job before deleting its record.
+- In **Veri ve planlama → Takvim**, choose priority, recurrence and a 10, 30 or 60 minute reminder. Completing a recurring task advances it to the next occurrence. **Bugünün planı** ranks overdue and high-priority tasks, breaking ties by due time.
+- Keep LocAI and its browser tab open for reminders. Desktop notifications are optional. Background tabs may delay alerts. Overdue tasks are shown on reopening.
+- In **Kişisel hafıza → Kişisel yanıt ayarları**, set a project-specific writing style. Optional learning infers length, format and example preferences repeated at least twice across the last 80 user messages in that project. Turn learning off to disable these inferences. **Geçmişten hatırla** separately adds short excerpts from up to two relevant question and answer pairs in the same project. Document chats skip this context.
+
 ## Agents and offline packages · M20
 
 Open **Ajanlar ve görevler**, enter a goal, select a specialist and press **Sıraya ekle**. Zero starts immediately. Delay a job by up to 24 hours. Planning, drafting, review and revision share the local inference engine sequentially. Expand individual outputs, cancel a job or delete a result. Revoking agent permission cancels queued and running jobs.
 
-Agents produce text only. Chat may be busy during inference. The session holds up to five active jobs and twelve entries including results. Closing the panel keeps jobs running. Stopping LocAI clears the queue and results.
+Agents produce text only. Chat may be busy during inference. LocAI holds up to five active jobs and twelve entries including results. Closing the panel keeps jobs running. Records persist from v2.1.0 onward.
 
 [Package management and offline installation](docs/M20.md) · Released without functional testing.
 

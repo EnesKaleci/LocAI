@@ -1,6 +1,6 @@
-# LocAI · v2.0.0
+# LocAI · v2.1.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.0.0) · [Sürüm notları](docs/M20.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v2.1.0) · [Sürüm notları](docs/M21.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -18,11 +18,18 @@ cd LocAI
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
 
+## Kişisel asistan · M21
+
+- **Ajanlar ve görevler** artık görevleri, tamamlanan adımları ve sonuçları şifreli yerel hafızada saklar. Bekleyen işler açılışta devam eder. Kesilen adım yeniden çalışır. Kaydı kaldırmak için etkin görevi iptal et, ardından sil.
+- **Veri ve planlama → Takvim** altında öncelik, tekrar ve 10, 30 veya 60 dakika erken uyarı seçebilirsin. Tekrarlayan görevi tamamlamak tarihini bir sonraki geçerli güne taşır. **Bugünün planı** gecikmeyi ve önceliği puanlar, eşitlikte erken saati öne alır.
+- Uyarılar için LocAI ve tarayıcı sekmesi açık kalmalıdır. Masaüstü bildirimleri isteğe bağlıdır. Arka plandaki sekmeler gecikebilir. Yeniden açılışta süresi geçen görevler hatırlatılır.
+- **Kişisel hafıza → Kişisel yanıt ayarları** altında projeye özel bir üslup yaz. İsteğe bağlı öğrenme, projedeki son 80 kullanıcı mesajında en az iki kez görülen uzunluk, biçim ve örnek tercihlerini çıkarır. Öğrenmeyi kapatarak çıkarımları devreden çıkarabilirsin. **Geçmişten hatırla** ayrı bir seçimdir. Aynı projeden en fazla iki ilgili soru ve yanıtın kısa bölümlerini kullanır. Belge sohbetleri bu ek bağlamı kullanmaz.
+
 ## Ajanlar ve çevrimdışı paketler · M20
 
 **Ajanlar ve görevler** ekranında hedefi yaz, uzmanı seç ve **Sıraya ekle** düğmesine bas. Sıfır dakika hemen başlatır. Görevler 24 saate kadar ertelenebilir. Planlama, uzman yanıtı, denetim ve son düzenleme aynı yerel motoru sırayla kullanır. Her adımın çıktısını açabilir, görevi iptal edebilir veya sonuçları silebilirsin. Ajan iznini kapatmak bekleyen ve çalışan işleri iptal eder.
 
-Görevler yalnızca metin üretir. Model çalışırken sohbet bekleyebilir. En fazla beş etkin görev ve sonuçlarla birlikte toplam on iki kayıt tutulur. Paneli kapatınca işler sürer. LocAI kapanınca sıra ve sonuçlar silinir.
+Görevler yalnızca metin üretir. Model çalışırken sohbet bekleyebilir. En fazla beş etkin görev ve sonuçlarla birlikte toplam on iki kayıt tutulur. Paneli kapatınca işler sürer. Kayıtlar v2.1.0 ile kalıcıdır.
 
 [Paket yönetimi ve çevrimdışı kurulum](docs/M20.md) · İşlev testi yapılmadan yayımlandı.
 

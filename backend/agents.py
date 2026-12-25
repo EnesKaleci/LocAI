@@ -1,5 +1,7 @@
 """Local, text-only workflows. Jobs live only for the current server session."""
 import asyncio
+import json
+from core import store
 from time import time
 from typing import Literal
 from uuid import uuid4
@@ -39,14 +41,23 @@ def stop_all():
 
 
 def install(app, lock):
-    jobs = {}
+    with store.connection() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS agent_jobs(id TEXT PRIMARY KEY, payload TEXT NOT NULL)")
+        jobs = {r[0]: json.loads(r[1]) for r in db.execute("SELECT id,payload FROM agent_jobs ORDER BY rowid")}
+
+    def save(row):
+        with store.connection() as db:
+            db.execute("INSERT INTO agent_jobs VALUES (?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload",
+                       (row["id"], json.dumps(row, ensure_ascii=False)))
 
     async def execute(uid, job):
         row = jobs[uid]
         try:
-            await asyncio.sleep(job.delay * 60)
+            await asyncio.sleep(max(0, row["due"] - time()))
             row["state"] = "Sırada"
-            for label, key, instruction in stages(job):
+            for index, (label, key, instruction) in enumerate(stages(job)):
+                if index < len(row["steps"]):
+                    continue
                 async with lock:
                     if "agents" in security.blocked:
                         row["state"] = "İzin kapalı"
@@ -58,6 +69,7 @@ def install(app, lock):
                     async with activity.inference(key, "Ajan · " + label):
                         async for history, clipped in model.events([], question, False, [], key, instruction):
                             row["steps"].append(dict(label=label, text=history[-1]["content"], clipped=clipped))
+                save(row)
                 await asyncio.sleep(0)
             row["state"] = "Tamamlandı"
         except asyncio.CancelledError:
@@ -67,6 +79,39 @@ def install(app, lock):
             row["state"] = "Hata · " + str(exc.detail)[:180]
         except Exception:
             row["state"] = "Yerel model işlemi tamamlanamadı."
+
+    def launch(uid, job):
+        task = asyncio.create_task(execute(uid, job))
+        workers[uid] = task
+
+        def finish(done):
+            workers.pop(uid, None)
+            row = jobs[uid]
+            if done.cancelled():
+                row["state"] = "Bekliyor" if app.state.pausing and row["pending"] else "İptal edildi"
+            row["pending"] = row["state"] == "Bekliyor"
+            save(row)
+
+        task.add_done_callback(finish)
+
+    def resume():
+        app.state.pausing = False
+        for uid, row in jobs.items():
+            if row["pending"]:
+                if "agents" in security.blocked:
+                    row.update(pending=False, state="İzin kapalı")
+                    save(row)
+                else:
+                    launch(uid, Job(goal=row["goal"], mode=row["mode"]))
+
+    async def pause():
+        app.state.pausing = True
+        tasks = list(workers.values())
+        stop_all()
+        await asyncio.gather(*tasks, return_exceptions=True)
+
+    app.state.resume_jobs = resume
+    app.state.pause_jobs = pause
 
     @app.post("/agents/queue")
     async def queue(request: Request, job: Job):
@@ -78,16 +123,9 @@ def install(app, lock):
         if len(jobs) >= 12:
             raise HTTPException(409, "Önce tamamlanan bir görevi silin.")
         uid = uuid4().hex
-        jobs[uid] = dict(id=uid, goal=job.goal, state="Bekliyor", due=time()+job.delay*60, steps=[])
-        task = asyncio.create_task(execute(uid, job))
-        workers[uid] = task
-
-        def finish(done):
-            workers.pop(uid, None)
-            if done.cancelled():
-                jobs[uid]["state"] = "İptal edildi"
-
-        task.add_done_callback(finish)
+        jobs[uid] = dict(id=uid, goal=job.goal, pending=True, mode=job.mode, state="Bekliyor", due=time()+job.delay*60, steps=[])
+        save(jobs[uid])
+        launch(uid, job)
         return {"id": uid}
 
     @app.post("/agents/list")
@@ -99,7 +137,11 @@ def install(app, lock):
     async def remove(request: Request, uid: str):
         desktop.origin(request)
         if uid in workers:
+            jobs[uid].update(pending=False, state="İptal edildi")
+            save(jobs[uid])
             workers[uid].cancel()
         else:
+            with store.connection() as db:
+                db.execute("DELETE FROM agent_jobs WHERE id=?", (uid,))
             jobs.pop(uid, None)
         return {"ok": True}
