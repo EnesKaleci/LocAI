@@ -11,7 +11,7 @@ from core import settings as cfg
 from core import manager, recall
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.5.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.6.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 from backend import data_tools
@@ -181,7 +181,7 @@ async def forget(key: int):
 
 
 from typing import Literal
-from backend import vision
+from backend import vision, studio
 
 
 @app.post("/vision/{mode}")
@@ -190,6 +190,14 @@ async def inspect_image(request: Request, mode: Literal["photo","screen","ocr"])
         raise HTTPException(429, "Model meşgul. Yanıtı bekle.")
     async with lock:
         return await vision.analyze(request,mode)
+
+
+@app.post("/studio/render")
+async def render_image(request: Request):
+    if lock.locked():
+        raise HTTPException(429, "Önce devam eden işlemin tamamlanmasını bekle.")
+    async with lock:
+        return await studio.generate(request)
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).resolve().parents[1]/"frontend"/"public",

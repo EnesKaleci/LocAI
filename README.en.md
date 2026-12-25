@@ -1,6 +1,6 @@
-# LocAI · v1.5.0
+# LocAI · v1.6.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.5.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -14,7 +14,17 @@ cd LocAI
 .\LocAI.cmd
 ~~~
 
-The first launch downloads about 18.26 GB from GitHub Releases. Allow 50 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Image studio · M16
+
+Select **Görsel stüdyo** in the sidebar. Set the aspect ratio, write a prompt and click **Görsel üret**. English prompts generally work best. Example: *A mountain village at sunrise, watercolor, soft light*. Advanced controls include steps, negative prompt and seed. A seed of −1 selects a random value.
+
+Use **Görsel aç** to import a PNG, JPEG or WebP. Adjust brightness, contrast, saturation, rotation and horizontal mirroring in the browser. To restyle, enter a prompt and click **Tarifle yeniden işle**. The preview is center-cropped to the selected aspect ratio. Lower strength preserves more of the input. Undo returns to the previous frame. Save with **PNG indir** before closing.
+
+Local generation uses Stable Diffusion 1.5 FP16 and stable-diffusion.cpp with Vulkan. A compatible graphics driver is required. The chat model unloads during generation. Temporary prompt and image files are normally removed after processing. Images are not added to chat history. No network or API key is needed after setup. This release was published without functional testing.
+
+Stop LocAI, run git pull --ff-only and launch LocAI.cmd for an additional 2.17 GB download. For offline setup add the 12 numbered files from [v1.6.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) to the base and vision parts. Use of the model is subject to [CreativeML Open RAIL-M](docs/licenses/CreativeML-OpenRAIL-M.txt), including its Attachment A restrictions.
 
 ## Data and planning · M15
 
@@ -52,7 +62,7 @@ Automatic mode can route two explicit sequential tasks to different models. Try 
 
 Stop LocAI, run git pull --ff-only in the clone and launch LocAI.cmd. The launcher reuses the installed base and adds about 2.28 GB of vision models.
 
-For offline setup, bring the latest source and all numbered parts from two releases into the target computer. Place the 40 ZIP parts from [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) and 13 vision parts from [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) in the same folder. Run this command from the checkout. Use LocAI.cmd to start and LocAI-Kapat.cmd to stop.
+For offline setup, bring the latest source and all numbered parts from three releases into the target computer. Place the 40 ZIP parts from [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) and 13 vision parts from [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) and all 12 studio parts from v1.6.0 in the same folder. Run this command from the checkout. Use LocAI.cmd to start and LocAI-Kapat.cmd to stop.
 
 ~~~powershell
 .\tools\Setup-LocAI.ps1 -OfflineFolder D:\LocAI-parts

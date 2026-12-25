@@ -13,3 +13,9 @@ The MIT license for LocAI does not relicense any of these components. Check the 
 - Python, Node.js, installed Python and npm dependencies retain their respective notices. See runtime/py/LICENSE.txt, docs/licenses, requirements.lock and frontend/package-lock.json. Lucide, Manrope, DOMPurify and Marked notices are in frontend/public.
 
 - [Qwen3-VL 2B Instruct GGUF](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF) · Qwen, Apache 2.0. Original Q8_0 weights and projector split for transport. See docs/vision.json.
+
+## Image studio · M16
+
+The Stable Diffusion v1.5 FP16 checkpoint is distributed under [CreativeML Open RAIL-M](docs/licenses/CreativeML-OpenRAIL-M.txt). Its use is expressly subject to that license, including all use restrictions in Attachment A. Those restrictions also apply to downstream users and must accompany redistribution. The LocAI MIT license does not cover the model. [Checkpoint source](https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive).
+
+[stable-diffusion.cpp Vulkan build](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1307-0a45f1e) is distributed with its [MIT license](docs/licenses/stable-diffusion-cpp.txt) and bundled component notices. Files are split for transport and reassembled without changing their contents. Hashes are listed in docs/image-model.json.

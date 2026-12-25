@@ -46,7 +46,7 @@ for f in (ROOT/"frontend").glob("*.cjs"):
     add(str(f),"frontend/"+f.name)
 for directory in ("backend","core","frontend/public","docs","tests","tools"):
     tree(directory)
-for directory in ("runtime/b13700","runtime/whisper/Release","frontend/node_modules"):
+for directory in ("runtime/b13700","runtime/sd-0a45f1e","runtime/whisper/Release","frontend/node_modules"):
     base(directory,directory)
 base(PYTHON,"runtime/py")
 base(".venv/Lib/site-packages","runtime/py/Lib/site-packages")
@@ -63,6 +63,11 @@ for item in json.loads((ROOT/"docs/models-1.1.json").read_text()) + json.loads((
     key="models/"+item["name"]
     add(str(BASE/key),key)
     expected[key]=item["hash"]
+for item in json.loads((ROOT/"docs/image-model.json").read_text()):
+    if item["name"].endswith(".safetensors"):
+        key="models/"+item["name"]
+        add(str(BASE/key),key)
+        expected[key]=item["hash"]
 if ARCHIVE.exists() or STAGE.exists():
     raise FileExistsError(NAME)
 manifest={}

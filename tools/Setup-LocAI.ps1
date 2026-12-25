@@ -84,3 +84,4 @@ try {
 }
 Install-LocAIBase
 & "$PSScriptRoot\Install-Vision.ps1" -OfflineFolder $OfflineFolder
+& "$PSScriptRoot\Install-Studio.ps1" -OfflineFolder $OfflineFolder

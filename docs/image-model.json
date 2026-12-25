@@ -1,0 +1,78 @@
+[
+  {
+    "size": 32977078,
+    "hash": "c5243240d92027d2b59e835e8e863d83bfad5494b2ba551707189767ef56b8f8",
+    "name": "sd-master-0a45f1e-bin-win-vulkan-x64.zip",
+    "url": "https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1307-0a45f1e/sd-master-0a45f1e-bin-win-vulkan-x64.zip",
+    "parts": [
+      {
+        "name": "sd-master-0a45f1e-bin-win-vulkan-x64.zip.001",
+        "size": 32977078,
+        "sha256": "c5243240d92027d2b59e835e8e863d83bfad5494b2ba551707189767ef56b8f8"
+      }
+    ]
+  },
+  {
+    "size": 2132696762,
+    "hash": "e9476a13728cd75d8279f6ec8bad753a66a1957ca375a1464dc63b37db6e3916",
+    "name": "v1-5-pruned-emaonly-fp16.safetensors",
+    "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive/resolve/9cfd069101959ca3828bf9c04a4419870832b74f/v1-5-pruned-emaonly-fp16.safetensors",
+    "parts": [
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.001",
+        "size": 201326592,
+        "sha256": "b452e269a27e29e0747c1a82afd6a23679e97cfae82701c6dbe16ed12a7484cc"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.002",
+        "size": 201326592,
+        "sha256": "812c78c1b7b0f1e1c1a81d5ebbc603f7cde8fd06285c8cc07e4e9fd6ca06f3d4"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.003",
+        "size": 201326592,
+        "sha256": "6e86b0d0d5ac7109e9a9cc48535142e844bafa3ff4f3f10046ff9d7d612c4ef6"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.004",
+        "size": 201326592,
+        "sha256": "7e216ca9ea940409ede1b15e4ece96c72c31cdbd128a36c651eef296d370e4bb"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.005",
+        "size": 201326592,
+        "sha256": "38465d45e946eacb6eccb0392efcf9ad6b4d8a4b743069a957d2130b6b9ca7c7"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.006",
+        "size": 201326592,
+        "sha256": "7076fd4def68b5cde8042caa00f70537400490f87b3230daaab6ff777f156695"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.007",
+        "size": 201326592,
+        "sha256": "681b63e838afabd38017ba5538214b9d7a8e5d4ca9a1f07769d8f5e5e686d449"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.008",
+        "size": 201326592,
+        "sha256": "555ff2b4e4fa7105c7bd09d21232f7048c7d98e5b03c82dabbf4cc20413f82b2"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.009",
+        "size": 201326592,
+        "sha256": "c622d3da00790253b616756fd0e722bf605e5d5c4e82e31e3a8e6356caab4ba2"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.010",
+        "size": 201326592,
+        "sha256": "cae970573ea48a4fa2d613287b575233ac23d6889a43d0c8d3ceca5aa8c3e6dd"
+      },
+      {
+        "name": "v1-5-pruned-emaonly-fp16.safetensors.011",
+        "size": 119430842,
+        "sha256": "63c8f1b9ecad53dabe5132c0b38bac12962621ae69b6f02f5f8ba1741488d7bd"
+      }
+    ]
+  }
+]

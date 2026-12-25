@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"></head>
 <body>
 <aside>
 <header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
 <button id="fresh"><i data-lucide="square-pen"></i>Yeni sohbet<span>Ctrl K</span></button>
 <label class="search"><i data-lucide="search"></i><input id="query" placeholder="Sohbetlerde ara" aria-label="Sohbetlerde ara"></label>
 <h4>SOHBETLER</h4><nav></nav>
-<footer><button id="openData"><i data-lucide="chart-column"></i>Veri ve planlama</button><button id="shortcuts"><i data-lucide="monitor"></i>Bilgisayar</button><button id="library"><i data-lucide="library"></i>Bilgi tabanı</button><button id="memory"><i data-lucide="brain"></i>Kişisel hafıza</button><button id="prefs"><i data-lucide="settings-2"></i>Ayarlar</button><div class="user"><b>L</b><div>LocAI<small>Yerel profil</small></div><i data-lucide="shield-check"></i></div></footer>
+<footer><button id="studioOpen"><i data-lucide="palette"></i>Görsel stüdyo</button><button id="openData"><i data-lucide="chart-column"></i>Veri ve planlama</button><button id="shortcuts"><i data-lucide="monitor"></i>Bilgisayar</button><button id="library"><i data-lucide="library"></i>Bilgi tabanı</button><button id="memory"><i data-lucide="brain"></i>Kişisel hafıza</button><button id="prefs"><i data-lucide="settings-2"></i>Ayarlar</button><div class="user"><b>L</b><div>LocAI<small>Yerel profil</small></div><i data-lucide="shield-check"></i></div></footer>
 </aside>
 <div id="shade"></div>
 <main>
@@ -26,7 +26,7 @@
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.5.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.6.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -133,7 +133,41 @@
 <div id="calendarGrid"></div><div id="taskList"></div>
 </section><p id="dataError" role="alert"></p>
 </dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script></body></html>
+<dialog id="studio" aria-labelledby="studioTitle">
+<header><i data-lucide="palette"></i><strong id="studioTitle">Görsel stüdyo</strong><button id="studioClose" aria-label="Stüdyoyu kapat"><i data-lucide="x"></i></button></header>
+<div class="studioGrid">
+<section>
+<div class="studioButtons">
+<button id="studioPick">Görsel aç</button><button id="studioClear">Yeni</button>
+<input hidden type="file" id="studioFile" accept="image/png,image/jpeg,image/webp">
+</div>
+<label for="studioPrompt">Görsel tarifi</label>
+<textarea rows="4" id="studioPrompt" maxlength="1000" placeholder="Örn. A small lighthouse in a storm, blue hour, watercolor"></textarea>
+<small>İngilizce tarifler genellikle daha iyi sonuç verir.</small>
+<label>Boyut<select id="studioSize"><option value="square">Kare · 512 × 512</option><option value="landscape">Yatay · 640 × 448</option><option value="portrait">Dikey · 448 × 640</option></select></label>
+<label id="studioStrengthRow" hidden>Değişim<input type="range" id="studioStrength" min="10" max="95" value="55"><output>55%</output></label>
+<details><summary>Üretim ayarları</summary>
+<label>Adım<input id="studioSteps" type="range" min="8" max="35" value="20"><output>20</output></label>
+<label>Tohum<input type="number" min="-1" max="2147483647" id="studioSeed" value="-1"></label>
+<small>Rastgele sonuç için −1 kullan.</small>
+<textarea rows="2" id="studioNegative" maxlength="500" placeholder="İstenmeyen özellikler" aria-label="İstenmeyen özellikler"></textarea></details>
+<button id="studioRun">Görsel üret</button>
+<p role="status" id="studioState"></p>
+</section>
+<section>
+<div id="studioStage"><span>Üretmek için tarif yaz veya düzenlemek için bir görsel aç.</span><canvas id="studioCanvas" hidden aria-label="Görsel önizlemesi"></canvas></div>
+<div id="studioEdit" hidden>
+<div class="studioButtons"><button id="studioRotate">90° döndür</button><button id="studioFlip">Aynala</button><button id="studioReset">Sıfırla</button></div>
+<label>Parlaklık<input id="studioLight" type="range" min="20" max="180" value="100"><output>100%</output></label>
+<label>Kontrast<input id="studioContrast" type="range" min="20" max="180" value="100"><output>100%</output></label>
+<label>Doygunluk<input id="studioColor" type="range" min="0" max="200" value="100"><output>100%</output></label>
+<div class="studioButtons"><button id="studioUndo">Geri al</button><button id="studioDownload">PNG indir</button></div>
+<small>Tarifle düzenleme, önizlemeyi seçili boyuta ortadan kırpar. Kaydetmek için kapatmadan önce PNG indir.</small>
+</div>
+</section></div>
+<small>Stable Diffusion 1.5 · Yerel Vulkan · CreativeML Open RAIL-M kullanım koşulları geçerlidir.</small>
+</dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script></body></html>
 
 
 

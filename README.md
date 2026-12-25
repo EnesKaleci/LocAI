@@ -1,6 +1,6 @@
-# LocAI · v1.5.0
+# LocAI · v1.6.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.5.0) · [Sürüm notları](docs/M15.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) · [Sürüm notları](docs/M16.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -16,7 +16,17 @@ cd LocAI
 .\LocAI.cmd
 ~~~
 
-İlk açılışta GitHub Releases üzerinden yaklaşık 18,26 GB indirilir. Kurulum için 50 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Görsel stüdyo · M16
+
+Sol menüde **Görsel stüdyo** bölümünü aç. Kare, yatay veya dikey boyut seç, bir tarif yaz ve **Görsel üret** düğmesine bas. İngilizce tarifler genellikle daha iyi sonuç verir. Örnek: *A mountain village at sunrise, watercolor, soft light*. Üretim ayarlarında adım sayısı, tohum ve istenmeyen özellikleri belirleyebilirsin. −1 rastgele tohum seçer.
+
+**Görsel aç** ile kendi PNG, JPEG veya WebP dosyanı seç. Parlaklık, kontrast, doygunluk, döndürme ve aynalama tarayıcıda uygulanır. Tarif yazıp **Tarifle yeniden işle** düğmesine basarsan model önizlemeyi seçilen orana ortadan kırpar. Düşük değişim değeri kaynağı daha çok korur. Son üretimden bir adım geri dönebilirsin. Çıktıyı kapatmadan önce **PNG indir** ile kaydet.
+
+Yerel motor Stable Diffusion 1.5 FP16 ve stable-diffusion.cpp Vulkan kullanır. Vulkan destekli sürücü gerekir. Sohbet modeli üretim sırasında bellekten çıkar. Tarif ve görseller geçici dosyalarda işlenir, işlem sonunda normal koşullarda temizlenir. Sohbet geçmişine eklenmez. İlk kurulumdan sonra API anahtarı veya internet gerekmez. Bu sürüm işlev testi yapılmadan yayımlandı.
+
+Eski klonda uygulamayı kapat, git pull --ff-only çalıştır ve LocAI.cmd ile aç. Ek indirme yaklaşık 2,17 GB. Çevrimdışı kurulum için [v1.6.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.6.0) içindeki 12 numaralı parçayı diğer kurulum parçalarının yanına koy. Modelin kullanımı [CreativeML Open RAIL-M](docs/licenses/CreativeML-OpenRAIL-M.txt) ve Ek A kısıtlarına tabidir.
 
 ## Veri ve planlama · M15
 
@@ -63,7 +73,7 @@ Otomatik modda “12 çarpı 8 hesapla, ardından Python kodunu yaz” gibi bir 
 
 Git ile kurduysan LocAI'ı durdur, git pull --ff-only çalıştır ve LocAI.cmd dosyasını aç. Mevcut temel paket korunur. Yalnızca yeni görsel modelleri için yaklaşık 2,28 GB indirilir.
 
-Çevrimdışı kurulum için güncel kaynak kodu ve iki sürümün numaralı parçalarını taşı. [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) altındaki 40 ZIP parçasını ve [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) altındaki 13 görsel model parçasını aynı klasöre koy. Kaynak kodu klasöründe aşağıdaki komutu çalıştır. Ardından LocAI.cmd ile başlat ve LocAI-Kapat.cmd ile kapat.
+Çevrimdışı kurulum için güncel kaynak kodu ve üç sürümün numaralı parçalarını taşı. [v1.1.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.1.0) altındaki 40 ZIP parçasını ve [v1.2.0](https://github.com/EnesKaleci/LocAI/releases/tag/v1.2.0) altındaki 13 görsel analiz parçasını, ayrıca v1.6.0 içindeki 12 stüdyo parçasını aynı klasöre koy. Kaynak kodu klasöründe aşağıdaki komutu çalıştır. Ardından LocAI.cmd ile başlat ve LocAI-Kapat.cmd ile kapat.
 
 ~~~powershell
 .\tools\Setup-LocAI.ps1 -OfflineFolder D:\LocAI-parts
