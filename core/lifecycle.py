@@ -103,6 +103,8 @@ async def monitor():
 
 @asynccontextmanager
 async def lifespan(app):
+    from backend import security
+    backup = asyncio.create_task(security.schedule())
     task = asyncio.create_task(monitor())
     try:
         yield
@@ -110,6 +112,7 @@ async def lifespan(app):
         from backend import mobile
         await mobile.shutdown()
         task.cancel()
-        await asyncio.gather(task,return_exceptions=True)
+        backup.cancel()
+        await asyncio.gather(task,backup,return_exceptions=True)
         unload()
 

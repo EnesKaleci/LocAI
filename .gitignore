@@ -27,3 +27,4 @@ __pycache__/
 *.safetensors
 *.pfx
 *.crt
+*.locai

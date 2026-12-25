@@ -11,7 +11,7 @@ from core import settings as cfg
 from core import manager, recall
 
 from core import lifecycle, routing
-app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.7.0", docs_url=None, redoc_url=None)
+app = FastAPI(lifespan=lifecycle.lifespan, title="LocAI Core", version="1.8.0", docs_url=None, redoc_url=None)
 app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1"])
 from core import store, knowledge
 from backend import data_tools
@@ -32,13 +32,16 @@ app.include_router(workspace_router)
 lock = asyncio.Lock()
 from backend import mobile
 mobile.install(app, lock)
+from backend import security
+security.initialize()
+app.include_router(security.router)
 
 
 @app.middleware("http")
 async def local_only(request: Request, call_next):
     if request.headers.get("origin") not in (None, "http://127.0.0.1:8000"):
         return JSONResponse({"detail": "Kaynak kabul edilmedi."}, 403)
-    return await call_next(request)
+    return await security.protect(request,call_next)
 
 
 class Chat(BaseModel):

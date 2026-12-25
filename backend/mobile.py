@@ -177,6 +177,9 @@ def phone_app(link,chat_lock):
 
     @app.post("/listen")
     async def listen(request:Request):
+        from backend.security import blocked
+        if "voice" in blocked:
+            raise HTTPException(403,"Ses kapalı.")
         if link.busy.locked():
             raise HTTPException(429,"İşlem sürüyor.")
         async with link.busy:
@@ -185,6 +188,9 @@ def phone_app(link,chat_lock):
 
     @app.post("/speak")
     async def speak(request:Request):
+        from backend.security import blocked
+        if "voice" in blocked:
+            raise HTTPException(403,"Ses kapalı.")
         text=await body(request,12000)
         if not text or len(text)>3000:
             raise HTTPException(422,"Sesli yanıt sınırı aşıldı.")
@@ -248,6 +254,9 @@ def install(app,chat_lock):
         global active
         origin(request)
         async with guard:
+            from backend.security import blocked
+            if "phone" in blocked:
+                raise HTTPException(403,"Telefon erişimi kapalı.")
             nets=networks()
             if config.ip not in nets:
                 raise HTTPException(400,"Yerel ağ adresi seç.")

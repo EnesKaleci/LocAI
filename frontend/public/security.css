@@ -1,0 +1,9 @@
+#securityPanel{width:min(550px,94vw);max-height:88dvh;overflow:auto}
+#securityPanel p{font-size:13px;overflow-wrap:anywhere}
+#securityPanel section{background:var(--side);padding:14px;border-radius:14px}
+#securityPanel summary{margin:14px 0;cursor:pointer}
+#securityOpen,#backupNow{background:var(--tint);color:var(--accent);border-radius:12px;margin:12px 0;padding:12px}
+#securityOptions label{padding:10px 0}
+#securityOptions input{width:20px;height:20px;accent-color:var(--accent)}
+#securityNotice{color:var(--accent)}
+#securityHistory div{padding:8px 0;font-size:12px;border-bottom:1px solid var(--line)}

@@ -40,7 +40,7 @@ def base(src,dest):
         if p.name.startswith(".env") or p.name in {"direct_url.json",".npmrc",".pypirc"} or (p.suffix==".pem" and p.name!="cacert.pem"): continue
         add(str(p),(Path(dest)/p.relative_to(BASE/src)).as_posix())
 
-for f in ("LICENSE","THIRD_PARTY.md","CONTRIBUTING.md","SECURITY.md","control.py","VERSION","requirements.lock","README.md","README.en.md","frontend/package-lock.json","frontend/package.json","LocAI-Core.cmd","M10-Test.cmd","M3-Test.cmd"):
+for f in ("LocAI-Geri-Yukle.cmd","LICENSE","THIRD_PARTY.md","CONTRIBUTING.md","SECURITY.md","control.py","VERSION","requirements.lock","README.md","README.en.md","frontend/package-lock.json","frontend/package.json","LocAI-Core.cmd","M10-Test.cmd","M3-Test.cmd"):
     add(f)
 for f in (ROOT/"frontend").glob("*.cjs"):
     add(str(f),"frontend/"+f.name)

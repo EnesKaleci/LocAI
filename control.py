@@ -57,6 +57,13 @@ async def run():
 
 
 def main():
+    if "restore" in sys.argv:
+        if not acquire():
+            print("Önce LocAI'ı kapat.")
+            return
+        from core import store, vault
+        vault.restore(store.DB)
+        return
     if "stop" in sys.argv:
         if acquire():
             notice("LocAI zaten kapalı.")

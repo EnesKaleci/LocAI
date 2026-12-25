@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="mobile.css"></head>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LocAI</title><link rel="stylesheet" href="ui.css"><link rel="icon" href="logo.svg"><link rel="stylesheet" href="workspace.css"><link rel="stylesheet" href="data.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="mobile.css"><link rel="stylesheet" href="security.css"></head>
 <body>
 <aside>
 <header><img src="logo.svg" width="32" alt="">LocAI<button id="collapse" aria-label="Paneli kapat"><i data-lucide="panel-left"></i></button></header>
@@ -24,9 +24,10 @@
 <div id="note"><i data-lucide="lock-keyhole"></i> Sohbetler yalnızca bu cihazda saklanır.</div>
 </main>
 <dialog><header>Ayarlar<button id="closeDlg" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<button id="securityOpen"><i data-lucide="shield-check"></i>Güvenlik ve yedekleme</button>
 <label>Görünüm<select id="mode"><option value="dark">Koyu</option><option value="light">Açık</option></select></label>
 <label>Mikrofon<select id="audioInput" style="max-width:60%"><option value="">Sistem varsayılanı</option></select></label><label>Ses tanıma<select id="recognizer"><option value="small">Whisper Small</option><option value="base">Whisper Base · Hızlı</option></select></label><label>Duraklama<select id="pauseTime"><option value="1100">1,1 saniye</option><option selected value="1500">1,5 saniye</option><option value="2000">2 saniye</option></select></label><label>Yanıtları sesli oku<input id="autoSpeak" type="checkbox"></label><label>Enter ile gönder<input type="checkbox" id="enter" checked></label>
-<label>LocAI sürümü<strong>1.7.0</strong></label><label>Model<select id="route">
+<label>LocAI sürümü<strong>1.8.0</strong></label><label>Model<select id="route">
 <option value="auto">Otomatik</option><option value="general">Qwen3 8B</option>
 <option value="code">Qwen2.5 Coder 7B</option><option value="reason">DeepSeek R1 · Qwen 7B</option>
 </select></label>
@@ -189,7 +190,22 @@
 <p>Telefonda HTTPS adresini aç. Her açılışta yeni, yerel imzalı sertifika oluşturulur. Bazı tarayıcılar güvenilmeyen sertifikalarda mikrofonu veya bağlantıyı engeller.</p>
 <p>Tek kullanımlık kod 3 dakika geçerlidir. 5 hatalı denemede erişim kapanır. Paneli kapatmak bağlantıyı kesmez. Oturum 1 saat sonra veya LocAI kapatıldığında sonlanır.</p>
 </details></dialog>
-<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script><script src="mobile.js"></script></body></html>
+<dialog id="securityPanel" aria-label="Güvenlik ve yedekleme">
+<header>Güvenlik ve yedekleme<button id="securityClose" aria-label="Kapat"><i data-lucide="x"></i></button></header>
+<p><b>Windows DPAPI</b> · SQLite hafızası ve yeni yedekler bu Windows hesabıyla korunur. Aynı hesaptaki uygulamalar erişebilir. Eski yedekler, çalışma dosyaları ve ekran görüntüleri kapsam dışındadır.</p>
+<section><strong>Yerel yedekler</strong><p id="backupSummary"></p>
+<button id="backupNow">Şifreli yedek oluştur</button>
+<details><summary>Geri yükleme</summary>
+<p>LocAI'ı kapat. Kurulum klasöründe LocAI-Geri-Yukle.cmd dosyasını çalıştır. Aynı Windows hesabında yedek numarasını seç. İşlemden önce mevcut hafızanın şifreli kopyası alınır. Bu yedekler başka bilgisayara taşıma amacıyla kullanılamaz.</p></details></section>
+<p id="securityNotice" role="status"></p>
+<strong>Modül izinleri</strong>
+<p>Değişiklikler yeni istekler için geçerlidir. Telefon veya sesi kapatmak mevcut telefon bağlantısını da keser. Ses ve görüntü izinleri sunucuda işlemeyi sınırlar. Cihaz izinlerini tarayıcından yönet.</p>
+<div id="securityOptions"></div>
+<details><summary>Son 100 işlem</summary>
+<p>Modül, tarih ve HTTP yanıt durumu kaydedilir. HTTP 200, işlemin Windows’ta tamamlandığını garanti etmez.</p>
+<div id="securityHistory"></div></details>
+</dialog>
+<script src="lucide.min.js"></script><script src="marked.umd.js"></script><script src="purify.min.js"></script><script src="voice.js"></script><script src="ui.js"></script><script src="desktop.js"></script><script src="vision.js"></script><script src="workspace.js"></script><script src="recall.js"></script><script src="data.js"></script><script src="studio.js"></script><script src="mobile.js"></script><script src="security.js"></script></body></html>
 
 
 

@@ -1,6 +1,6 @@
-# LocAI · v1.7.0
+# LocAI · v1.8.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.7.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.8.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,18 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Security and backup · M18
+
+**Before upgrading**, stop LocAI and keep a secure copy of the memory directory. At startup the existing SQLite image is protected using Windows DPAPI. The original is replaced only after the encrypted migration snapshot has been decrypted and compared with the original bytes. The filename stays the same. The new format cannot be opened directly by older versions or generic SQLite tools.
+
+Open **Ayarlar → Güvenlik ve yedekleme** to change module permissions with native confirmation, view recent activity or create a manual backup. Permissions apply to new requests. Manage browser device permissions separately. The last 100 activity records contain timestamps, module names and status, without message content or filenames.
+
+The first snapshot each running day is stored in backups/vault. Seven automatic copies are retained. Manual, migration and pre-restore snapshots are kept separately. Use separate physical storage for protection against disk failure.
+
+**Restore** by stopping LocAI, opening LocAI-Geri-Yukle.cmd, selecting a number and typing GERI YUKLE to confirm. The current memory is backed up before replacement. Permissions revert to their backed-up state. Keep the original files if decryption fails.
+
+**Limits** · DPAPI normally requires the same computer and Windows user profile. Reinstalling Windows or losing the profile may make backups unreadable. Same-user processes can access data. SQLite is open in RAM while in use. Legacy backups, workspace files, screenshots, downloads and temporary files are outside this protection. Each write protects the entire image, with increasing RAM and latency costs for large archives. Released without functional testing.
 
 ## Phone access · M17
 
@@ -54,7 +66,7 @@ Open Kişisel hafıza to save a project name and a note of up to 600 characters.
 
 Geçmişten hatırla is off by default. Enable it for the current tab until reload to retrieve up to two user excerpts from other conversations by keyword, within the latest 1,500 turns of the selected project. Document queries skip this context. Search questions and answers to reopen a chat.
 
-Tüm sohbetlerden tercih öner scans the last 200 short questions across projects for preference phrases. Choose a suggestion to edit it, then explicitly save it as a global note. Avoid sensitive information. SQLite storage is unencrypted. Released without testing.
+Tüm sohbetlerden tercih öner scans the last 200 short questions across projects for preference phrases. Choose a suggestion to edit it, then explicitly save it as a global note. Avoid sensitive information. Released without testing.
 
 ## Files and tasks · M13
 
@@ -140,9 +152,9 @@ POST /chat and /chat/stream accept model values auto, general, code or reason. R
 
 ## Project history and limits
 
-M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Autonomous agents and encrypted storage are prospective features.
+M0–M3 established the hardware baseline and local inference. M4–M7 added FastAPI, the browser UI, persistent storage and retrieval. M8–M10 added speech, resource management and approved desktop actions. Version 1.1.0 introduced routing and Piper. Historical milestone notes under docs/ describe earlier configurations. Autonomous agents remain a prospective feature.
 
-Local endpoints have no authentication. Keep ports 8000 and 8080 on loopback. A new installation stores unencrypted text in memory/locai.sqlite3. Stop the app before backing it up. No personal chats, notes, screenshots, logs or old backups are included. Review generated answers before relying on them.
+Local endpoints have no authentication. Keep ports 8000 and 8080 on loopback. A new installation stores a DPAPI-protected database in memory/locai.sqlite3. Stop the app before backing it up. No personal chats, notes, screenshots, logs or old backups are included. Review generated answers before relying on them.
 
 ## Components and terms
 

@@ -1,6 +1,6 @@
-# LocAI · v1.7.0
+# LocAI · v1.8.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.7.0) · [Sürüm notları](docs/M17.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.8.0) · [Sürüm notları](docs/M18.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,18 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Güvenlik ve yedekleme · M18
+
+**Yükseltme öncesi** LocAI'ı kapat ve mevcut memory klasörünü güvenli bir konuma yedekle. İlk açılışta mevcut SQLite görüntüsü Windows DPAPI ile korunur. Şifreli geçiş yedeği çözülüp özgün veriyle karşılaştırılmadan asıl dosya değiştirilmez. Dosya adı aynı kalır. Yeni biçim standart SQLite araçlarıyla veya eski LocAI sürümleriyle doğrudan açılamaz.
+
+**Ayarlar → Güvenlik ve yedekleme** üzerinden modül izinlerini yönet, işlem geçmişini görüntüle veya elle yedek al. İzin değişiklikleri Windows onayı gerektirir. Sunucu yeni istekleri sınırlar. Tarayıcı cihaz izinlerini ayrıca yönet. Kayıtlar en son 100 modül isteğinin zaman, modül ve durum bilgisini tutar. Mesaj içeriği veya dosya adı işlem günlüğüne eklenmez.
+
+Yedekler backups/vault içindedir. Uygulamanın açık olduğu her gün ilk kopya tutulur. Son yedi otomatik kopya korunur. Elle alınan, geçiş ve geri yükleme öncesi kopyalar otomatik silinmez. Bunlar aynı diskte olduğu için disk arızasına karşı ayrı bir fiziksel kopya gerekir.
+
+**Geri yükleme** için LocAI'ı kapat, LocAI-Geri-Yukle.cmd dosyasını çalıştır, numarayı seç ve GERI YUKLE yazarak onayla. Mevcut hafızanın anlık yedeği alınır. Geri yükleme, izinleri de yedek tarihindeki haline getirir. Bozuk yedek veya yanlış hesap durumunda özgün veriyi silme.
+
+**Sınırlar** · DPAPI normalde aynı bilgisayarı ve Windows kullanıcı profilini gerektirir. Windows'u sıfırlamak veya profili kaybetmek yedekleri erişilemez kılabilir. Aynı kullanıcı yetkisine sahip işlemler verilere erişebilir. Çalışma sırasında SQLite bellekte açıktır. Eski yedekler, çalışma dosyaları, ekran görüntüleri, indirilen çıktılar ve geçici dosyalar bu korumaya girmez. Tam veritabanı her yazmada yeniden korunur. Büyük arşivler daha fazla bellek ve zaman gerektirir. Bu sürüm işlev testi yapılmadan yayımlandı.
 
 ## Telefon bağlantısı · M17
 
@@ -56,7 +68,7 @@ Kişisel hafıza panelinde proje adı ve 600 karaktere kadar bir not kaydet. Pro
 
 **Geçmişten hatırla** başlangıçta kapalıdır. Açıldığında sekme yenilenene veya seçenek kapatılana kadar aynı alandaki son 1.500 sohbet turunda anahtar sözcük arar. Başka sohbetlerden en fazla iki kullanıcı mesajı alıntısı modele eklenir. Belge sorgularında bu bağlam kullanılmaz. Arama bölümünde soru ve cevapları bulup sohbeti açabilirsin.
 
-**Tüm sohbetlerden tercih öner** tüm alanlardaki son 200 kısa soruda belirli ifadeleri arar. Öneriye tıklamak taslak oluşturur. Yalnızca Not ekle ile kaydedilir. Şifre ve özel bilgi kaydetme. SQLite veritabanı şifresizdir. Bu sürüm test edilmeden yayımlandı.
+**Tüm sohbetlerden tercih öner** tüm alanlardaki son 200 kısa soruda belirli ifadeleri arar. Öneriye tıklamak taslak oluşturur. Yalnızca Not ekle ile kaydedilir. Şifre ve özel bilgi kaydetme. Bu sürüm test edilmeden yayımlandı.
 
 ## Dosyalar ve görevler · M13
 
@@ -122,6 +134,6 @@ M0–M3 donanım ölçümü, model kurulumu ve çevrimdışı denemeleri kapsad�
 
 ## Gizlilik ve sınırlar
 
-Yerel API kimlik doğrulaması kullanmaz. 8000 ve 8080 portlarını ağ veya internete açma. Yeni kurulumun `memory/locai.sqlite3` dosyası şifresizdir. Yedek almadan önce uygulamayı durdur. Sohbet, belge metni, kişisel not, ekran görüntüsü, günlük ve eski yedekler dağıtıma dahil edilmez. Yanıtları ve kodu kullanmadan önce denetle.
+Yerel API kimlik doğrulaması kullanmaz. 8000 ve 8080 portlarını ağ veya internete açma. Yeni kurulumun `memory/locai.sqlite3` dosyası Windows DPAPI ile korunur. Yedek almadan önce uygulamayı durdur. Sohbet, belge metni, kişisel not, ekran görüntüsü, günlük ve eski yedekler dağıtıma dahil edilmez. Yanıtları ve kodu kullanmadan önce denetle.
 
-Otonom ajanlar ve veritabanı şifrelemesi gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).
+Otonom ajanlar gelecek için değerlendirilen özelliklerdir. Üçüncü taraf modellerin kendi koşulları geçerlidir. DFKI eğitim verisi ticari olmayan kullanım şartı taşır. [Kaynaklar ve lisans bilgileri](README.en.md#components-and-terms).

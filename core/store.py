@@ -1,22 +1,13 @@
 """Local-only storage. Each completed turn is an atomic insert."""
-import sqlite3
-from contextlib import contextmanager
+from core import vault
 from pathlib import Path
 from fastapi import HTTPException
 
 DB = Path(__file__).resolve().parents[1] / "memory" / "locai.sqlite3"
 
 
-@contextmanager
 def connection():
-    db = sqlite3.connect(DB, timeout=5)
-    try:
-        db.row_factory = sqlite3.Row
-        db.execute("PRAGMA secure_delete=ON")
-        with db:
-            yield db
-    finally:
-        db.close()
+    return vault.connection(DB)
 
 
 def initialize():
