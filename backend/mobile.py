@@ -1,5 +1,6 @@
 """Opt-in, single-peer LAN listener. No desktop routes or shared conversation store."""
 import asyncio
+from core import activity
 from contextlib import nullcontext
 import hashlib
 import ipaddress
@@ -167,7 +168,7 @@ def phone_app(link,chat_lock):
             raise HTTPException(429,"LocAI meşgul. Biraz sonra tekrar dene.")
         async with link.busy,chat_lock:
             key=routing.choose(question,link.history)
-            async with lifecycle.active(key):
+            async with activity.inference(key, "Telefon sohbeti"):
                 async for history,truncated in model.events(link.history,question,False,key=key,mobile=True):
                     if not link.valid():
                         raise HTTPException(403,"Bağlantı kapandı.")

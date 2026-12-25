@@ -1,6 +1,6 @@
-# LocAI · v1.8.0
+# LocAI · v1.9.0
 
-**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.8.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
+**[Türkçe](README.md)** · [Windows release](https://github.com/EnesKaleci/LocAI/releases/tag/v1.9.0) · [Contribute](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 LocAI is a Turkish-first personal assistant for Windows. Chat, document retrieval, speech recognition and speech synthesis run on your machine. After setup, these features work without an internet connection, API key or subscription. The interface is currently in Turkish.
 
@@ -15,6 +15,16 @@ cd LocAI
 ~~~
 
 The first launch downloads about 20.42 GB from GitHub Releases. Allow 55 GB free during setup. The launcher verifies the pinned SHA-256 manifest and installs models, Python, Node.js and dependencies while keeping the cloned source editable. Run the command again to resume interrupted downloads. Later starts work offline. Use a fresh clone. An existing developer .venv takes precedence.
+
+## Control center · M19
+
+Open **Kontrol merkezi** in the sidebar, select the pulse icon in the top bar or press **Ctrl + Shift + L**. CPU, RAM, GPU and VRAM charts refresh roughly every three seconds while visible. Free space refers to the LocAI drive. Unavailable NVIDIA readings appear as dashes.
+
+- Check the active model and idle countdown. **Uyut** unloads an idle inference engine. A new message wakes it.
+- **Görev akışı** shows chat steps, phone chats and visual operations. Only the type, duration and outcome of the last eight operations are retained in memory for this list. Message text is excluded.
+- **Modül izinleri → Yönet** opens permission settings. An enabled permission does not indicate installation or runtime status.
+
+No extra packages, cloud services or paid APIs are required. Released without functional testing.
 
 ## Security and backup · M18
 

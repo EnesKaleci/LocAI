@@ -1,5 +1,6 @@
 """Local task planning. No tools, desktop commands or network services."""
 import re
+from core import activity
 from core import routing, lifecycle, model, recall
 
 ROLES = {
@@ -54,7 +55,7 @@ async def run(old,data,stream):
         prompt = step["question"]
         if i:
             prompt = "Önceki görev ve yanıtı (bağlam):\n"+steps[0]["question"]+"\n"+first+"\nŞimdi yalnızca şu görevi tamamla:\n"+prompt
-        async with lifecycle.active(key):
+        async with activity.inference(key, f"{role} · {i+1}/{len(steps)}"):
             async for item in model.events(old,prompt,stream,data.documents,key,ROLES[role][1]+memory):
                 if isinstance(item,str):
                     yield item

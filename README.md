@@ -1,6 +1,6 @@
-# LocAI · v1.8.0
+# LocAI · v1.9.0
 
-**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.8.0) · [Sürüm notları](docs/M18.md)
+**[English](README.en.md)** · [Güncel sürüm](https://github.com/EnesKaleci/LocAI/releases/tag/v1.9.0) · [Sürüm notları](docs/M19.md)
 
 LocAI, Windows üzerinde kendi bilgisayarında çalışan Türkçe bir yapay zekâ asistanıdır. Bir belge hakkında soru sorabilir, kod yazdırabilir veya mikrofondan konuşabilirsin. Model seçimi, metin üretimi, konuşma ve belge araması cihazında yapılır. Kurulum tamamlandığında bu işlevler için internet, bulut hesabı veya ücretli API gerekmez.
 
@@ -17,6 +17,16 @@ cd LocAI
 ~~~
 
 İlk açılışta GitHub Releases üzerinden yaklaşık 20,42 GB indirilir. Kurulum için 55 GB boş alan ayır. Betik dosyaları depodaki SHA-256 listesiyle doğrular ve yalnızca modelleri, Python, Node.js ve çalışma bağımlılıklarını kurar. Kesinti olursa aynı komutu yeniden çalıştır. Sonraki açılışlarda internet gerekmez. Yeni kurulum için boş bir klasöre klonla. Elle kurulan .venv geliştirme ortamı önceliklidir.
+
+## Kontrol merkezi · M19
+
+Sol menüden **Kontrol merkezi** seçeneğini veya üst çubuktaki nabız simgesini kullan. Kısayol **Ctrl + Shift + L**. Panel açıkken işlemci, RAM, GPU ve VRAM grafikleri yaklaşık üç saniyede bir yenilenir. Diskteki boş alan LocAI'ın kurulu olduğu sürücüye aittir. NVIDIA ölçümleri alınamazsa ilgili alanlarda çizgi görünür.
+
+- Etkin modeli ve uykuya kalan süreyi izle. **Uyut** boştaki model motorunu kapatır. Yeni bir mesaj motoru tekrar başlatır.
+- **Görev akışı** sohbet adımlarını, telefon sohbetini ve görsel işlemleri gösterir. Son sekiz işlemin türü, süresi ve durumu yalnızca bellekte tutulur. Bu listeye mesaj içeriği eklenmez.
+- **Modül izinleri → Yönet** ile mevcut izin ekranını aç. Açık izin, modülün kurulu veya çalışır durumda olduğunu garanti etmez.
+
+Ek paket, bulut hizmeti veya ücretli API gerekmez. Bu sürüm işlev testi yapılmadan yayımlandı.
 
 ## Güvenlik ve yedekleme · M18
 
